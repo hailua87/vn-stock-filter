@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-30T17:01:11.377290",
+  "generated_at": "2026-12-01T06:58:52.195636",
   "strategy": "golden_cross_short",
-  "total": 0,
+  "total": 2,
   "metadata": {
     "min_score": 2,
     "exchanges": [
@@ -11,8 +11,8 @@
     ],
     "base_conditions": {
       "min_avg_value_20d": 10000000000.0,
-      "dropped_low_liquidity": 387,
-      "universe_after": 113,
+      "dropped_low_liquidity": 391,
+      "universe_after": 109,
       "exchanges": [
         "HOSE",
         "HNX",
@@ -22,34 +22,34 @@
     "total_scanned": 500,
     "market_context": {
       "available": true,
-      "close": 1652.64,
-      "ma50": 1733.51,
-      "ma200": 1780.65,
+      "close": 1662.88,
+      "ma50": 1730.78,
+      "ma200": 1780.19,
       "above_ma50": false,
       "above_ma200": false,
       "ma50_rising": false,
-      "change_20d_pct": -5.11,
-      "drawdown_from_high_pct": -14.28,
+      "change_20d_pct": -2.8,
+      "drawdown_from_high_pct": -13.75,
       "regime": "risk_off",
       "label": "Thị trường bất lợi — phần lớn tín hiệu breakout thất bại trong giai đoạn này",
       "position_size_multiplier": 0.3,
       "breadth": {
-        "pct_above_ma50": 19.8,
+        "pct_above_ma50": 20.4,
         "sample_size": 500
       }
     },
-    "session_date": "2026-11-30",
-    "written_at_ict": "2026-12-01 00:00:54+0700",
-    "run_type": "eod",
-    "session_complete": 0.664,
-    "archive_written": true,
+    "session_date": "2026-12-01",
+    "written_at_ict": "2026-12-01 13:58:46+0700",
+    "run_type": "intraday",
+    "session_complete": 0.49,
+    "archive_written": false,
     "archive_forced": false,
-    "archive_gate": "gate_time: pass (phiên 2026-11-30 đã đóng dứt khoát (hôm nay 2026-12-01)) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)",
+    "archive_gate": "gate_time: fail (phiên hôm nay, 13:58 ICT < 15:15 — khối lượng chưa chốt) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)",
     "archive_gates": [
       {
         "name": "gate_time",
-        "passed": true,
-        "detail": "phiên 2026-11-30 đã đóng dứt khoát (hôm nay 2026-12-01)"
+        "passed": false,
+        "detail": "phiên hôm nay, 13:58 ICT < 15:15 — khối lượng chưa chốt"
       },
       {
         "name": "gate_coverage",
@@ -57,14 +57,245 @@
         "detail": "100% >= 80%, vòng fetch chạy trọn"
       }
     ],
-    "archive_gates_failed": [],
+    "archive_gates_failed": [
+      "gate_time"
+    ],
     "fetch_truncated": false,
     "fetch_stop_reason": null,
     "fetch_coverage": 1.0,
-    "fetch_elapsed_s": 998.4,
-    "intraday": false,
-    "run_time_ict": "00:05",
+    "fetch_elapsed_s": 1007.3,
+    "intraday": true,
+    "run_time_ict": "14:04",
     "run_date_ict": "2026-12-01"
   },
-  "signals": []
+  "signals": [
+    {
+      "ticker": "HAG",
+      "exchange": "HOSE",
+      "date": "2026-12-01T00:00:00",
+      "close": 13.8,
+      "volume": 1836900,
+      "preset": "short",
+      "total_score": 3,
+      "rating": "B",
+      "gc_recent_cross": 1,
+      "gc_price_above_fast": 1,
+      "gc_ma_stacking": 1,
+      "gc_slow_rising": 0,
+      "gc_volume_confirm": 0,
+      "m_change_1d_pct": -0.36,
+      "m_limit_status": "normal",
+      "m_limit_locked": false,
+      "m_tradable_warning": null,
+      "m_preset_name": "MA10×MA20",
+      "m_cross_days_ago": 0,
+      "m_fast_ma": 13.72,
+      "m_slow_ma": 13.72,
+      "m_slow_spread_pct": 0.02,
+      "m_change_5d_pct": -0.36,
+      "m_vol_ratio": 0.86,
+      "m_rsi14": 46.8,
+      "m_suspicious_data": false,
+      "m_upcoming_event": null,
+      "m_supports": [
+        {
+          "price": 13.6,
+          "label": "78.6%",
+          "ratio": 0.786,
+          "is_golden": false,
+          "type": "fibo",
+          "distance_pct": 1.45
+        },
+        {
+          "price": 13.25,
+          "label": "100%",
+          "ratio": 1.0,
+          "is_golden": false,
+          "type": "fibo",
+          "distance_pct": 3.99
+        }
+      ],
+      "m_resistances": [
+        {
+          "price": 13.88,
+          "label": "61.8%",
+          "ratio": 0.618,
+          "is_golden": true,
+          "type": "fibo",
+          "distance_pct": 0.58
+        },
+        {
+          "price": 14.08,
+          "label": "50%",
+          "ratio": 0.5,
+          "is_golden": false,
+          "type": "fibo",
+          "distance_pct": 2.03
+        },
+        {
+          "price": 14.27,
+          "label": "38.2%",
+          "ratio": 0.382,
+          "is_golden": false,
+          "type": "fibo",
+          "distance_pct": 3.41
+        }
+      ],
+      "m_fibo_swing": {
+        "high": 14.9,
+        "high_date": "2026-10-01",
+        "high_idx": 17,
+        "low": 13.25,
+        "low_date": "2026-09-14",
+        "low_idx": 4,
+        "direction": "up",
+        "range": 1.65
+      },
+      "m_rs_score": 3.15,
+      "m_rs_rank": 69,
+      "m_rs_63d": 6.42,
+      "m_stop": 13.6,
+      "m_target": 13.88,
+      "m_rr": 0.4,
+      "m_levels_note": null,
+      "m_suppress_signal": false,
+      "m_avg_value20": 29443160250.0,
+      "m_spark20": [
+        13.75,
+        13.75,
+        13.9,
+        13.6,
+        13.65,
+        13.75,
+        13.7,
+        13.65,
+        13.7,
+        13.75,
+        13.5,
+        13.6,
+        13.5,
+        13.5,
+        13.85,
+        13.9,
+        13.85,
+        13.9,
+        13.85,
+        13.8
+      ]
+    },
+    {
+      "ticker": "ABB",
+      "exchange": "UPCOM",
+      "date": "2026-12-01T00:00:00",
+      "close": 17.6,
+      "volume": 848900,
+      "preset": "short",
+      "total_score": 3,
+      "rating": "B",
+      "gc_recent_cross": 1,
+      "gc_price_above_fast": 1,
+      "gc_ma_stacking": 1,
+      "gc_slow_rising": 0,
+      "gc_volume_confirm": 0,
+      "m_change_1d_pct": -2.22,
+      "m_limit_status": "normal",
+      "m_limit_locked": false,
+      "m_tradable_warning": null,
+      "m_preset_name": "MA10×MA20",
+      "m_cross_days_ago": 0,
+      "m_fast_ma": 17.07,
+      "m_slow_ma": 17.02,
+      "m_slow_spread_pct": 0.29,
+      "m_change_5d_pct": 2.33,
+      "m_vol_ratio": 1.06,
+      "m_rsi14": 57.0,
+      "m_suspicious_data": false,
+      "m_upcoming_event": null,
+      "m_supports": [
+        {
+          "price": 17.36,
+          "label": "61.8%",
+          "ratio": 0.618,
+          "is_golden": true,
+          "type": "fibo",
+          "distance_pct": 1.36
+        },
+        {
+          "price": 17.1,
+          "label": "50%",
+          "ratio": 0.5,
+          "is_golden": false,
+          "type": "fibo",
+          "distance_pct": 2.84
+        },
+        {
+          "price": 16.84,
+          "label": "38.2%",
+          "ratio": 0.382,
+          "is_golden": false,
+          "type": "fibo",
+          "distance_pct": 4.32
+        }
+      ],
+      "m_resistances": [
+        {
+          "price": 17.73,
+          "label": "78.6%",
+          "ratio": 0.786,
+          "is_golden": false,
+          "type": "fibo",
+          "distance_pct": 0.74
+        },
+        {
+          "price": 18.2,
+          "label": "100%",
+          "ratio": 1.0,
+          "is_golden": false,
+          "type": "fibo",
+          "distance_pct": 3.41
+        }
+      ],
+      "m_fibo_swing": {
+        "high": 18.2,
+        "high_date": "2026-09-18",
+        "high_idx": 8,
+        "low": 16.0,
+        "low_date": "2026-11-12",
+        "low_idx": 47,
+        "direction": "down",
+        "range": 2.2
+      },
+      "m_rs_score": 10.74,
+      "m_rs_rank": 91,
+      "m_rs_63d": 10.97,
+      "m_stop": 17.36,
+      "m_target": 17.73,
+      "m_rr": 0.54,
+      "m_levels_note": null,
+      "m_suppress_signal": false,
+      "m_avg_value20": 13789864500.0,
+      "m_spark20": [
+        17.4,
+        17.4,
+        17.5,
+        17.1,
+        16.8,
+        16.9,
+        16.7,
+        16.8,
+        16.6,
+        16.5,
+        16.6,
+        16.8,
+        16.9,
+        16.9,
+        17.2,
+        16.9,
+        16.7,
+        17.1,
+        18.0,
+        17.6
+      ]
+    }
+  ]
 }
