@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-03T18:13:01",
+  "generated_at": "2026-12-04T06:11:50",
   "sources": {
     "daily_scan": {
       "label": "Scan hằng ngày",
-      "session_date": "2026-12-03",
-      "run_type": "eod",
+      "session_date": "2026-12-04",
+      "run_type": "intraday",
       "run_date_ict": "2026-12-04",
-      "run_time_ict": "01:06",
+      "run_time_ict": "13:06",
       "universe": 500,
-      "universe_after_base": 107,
-      "dropped_low_liquidity": 393,
+      "universe_after_base": 108,
+      "dropped_low_liquidity": 392,
       "fetch": {
         "coverage": 1.0,
         "succeeded": 500,
@@ -18,10 +18,10 @@
         "failed": 0,
         "stop_reason": null
       },
-      "stale_ratio": 0.2,
-      "session_completeness": 0.338,
-      "archive_written": true,
-      "archive_reason": "gate_time: pass (phiên 2026-12-03 đã đóng dứt khoát (hôm nay 2026-12-04)) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)"
+      "stale_ratio": 0.216,
+      "session_completeness": 0.339,
+      "archive_written": false,
+      "archive_reason": "gate_time: fail (phiên hôm nay, 13:06 ICT < 15:15 — khối lượng chưa chốt) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)"
     },
     "valuation": {
       "label": "Định giá",
@@ -58,7 +58,12 @@
     {
       "code": "stale_high",
       "severity": "warn",
-      "message": "20% số mã có dữ liệu chưa cập nhật tới phiên mới nhất (nguồn chậm). Tín hiệu của những mã đó tính trên giá cũ."
+      "message": "22% số mã có dữ liệu chưa cập nhật tới phiên mới nhất (nguồn chậm). Tín hiệu của những mã đó tính trên giá cũ."
+    },
+    {
+      "code": "archive_skipped",
+      "severity": "info",
+      "message": "Chưa ghi bản lưu phiên: gate_time: fail (phiên hôm nay, 13:06 ICT < 15:15 — khối lượng chưa chốt) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)."
     }
   ]
 }
