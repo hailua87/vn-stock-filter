@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T05:13:51.876431",
+  "generated_at": "2026-12-08T16:45:25.668032",
   "strategy": "golden_cross_long",
   "total": 0,
   "metadata": {
@@ -11,8 +11,8 @@
     ],
     "base_conditions": {
       "min_avg_value_20d": 10000000000.0,
-      "dropped_low_liquidity": 390,
-      "universe_after": 110,
+      "dropped_low_liquidity": 389,
+      "universe_after": 111,
       "exchanges": [
         "HOSE",
         "HNX",
@@ -22,34 +22,34 @@
     "total_scanned": 500,
     "market_context": {
       "available": true,
-      "close": 1650.07,
-      "ma50": 1717.59,
-      "ma200": 1776.97,
+      "close": 1642.96,
+      "ma50": 1717.45,
+      "ma200": 1776.94,
       "above_ma50": false,
       "above_ma200": false,
       "ma50_rising": false,
-      "change_20d_pct": -3.75,
-      "drawdown_from_high_pct": -14.41,
+      "change_20d_pct": -4.16,
+      "drawdown_from_high_pct": -14.78,
       "regime": "risk_off",
       "label": "Thị trường bất lợi — phần lớn tín hiệu breakout thất bại trong giai đoạn này",
       "position_size_multiplier": 0.3,
       "breadth": {
-        "pct_above_ma50": 20.0,
+        "pct_above_ma50": 19.4,
         "sample_size": 500
       }
     },
     "session_date": "2026-12-08",
-    "written_at_ict": "2026-12-08 12:13:46+0700",
-    "run_type": "intraday",
-    "session_complete": 0.436,
-    "archive_written": false,
+    "written_at_ict": "2026-12-08 23:45:17+0700",
+    "run_type": "eod",
+    "session_complete": 1.128,
+    "archive_written": true,
     "archive_forced": false,
-    "archive_gate": "gate_time: fail (phiên hôm nay, 12:13 ICT < 15:15 — khối lượng chưa chốt) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)",
+    "archive_gate": "gate_time: pass (phiên hôm nay, 23:45 ICT >= 15:15 — khối lượng đã chốt) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)",
     "archive_gates": [
       {
         "name": "gate_time",
-        "passed": false,
-        "detail": "phiên hôm nay, 12:13 ICT < 15:15 — khối lượng chưa chốt"
+        "passed": true,
+        "detail": "phiên hôm nay, 23:45 ICT >= 15:15 — khối lượng đã chốt"
       },
       {
         "name": "gate_coverage",
@@ -57,15 +57,13 @@
         "detail": "100% >= 80%, vòng fetch chạy trọn"
       }
     ],
-    "archive_gates_failed": [
-      "gate_time"
-    ],
+    "archive_gates_failed": [],
     "fetch_truncated": false,
     "fetch_stop_reason": null,
     "fetch_coverage": 1.0,
-    "fetch_elapsed_s": 998.3,
-    "intraday": true,
-    "run_time_ict": "12:20",
+    "fetch_elapsed_s": 998.4,
+    "intraday": false,
+    "run_time_ict": "23:52",
     "run_date_ict": "2026-12-08"
   },
   "signals": []
