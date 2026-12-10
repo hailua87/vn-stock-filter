@@ -38,6 +38,23 @@ def atr(df: pd.DataFrame, period: int = 14) -> pd.Series:
     return _wilder_smooth(true_range(df), period)
 
 
+def atr_pct_last(df: pd.DataFrame, period: int = 14):
+    """ATR phiên cuối tính theo % giá đóng cửa, làm tròn 2 chữ số. None nếu không tính được.
+
+    Dùng chung cho các chiến lược để `trade_levels` có một thước đo biến động
+    khi kiểm khoảng cắt lỗ tối thiểu. Trả None chứ KHÔNG trả số mặc định: thiếu
+    ATR là không biết, và nơi dùng phải tự quyết làm gì với cái không biết đó.
+    """
+    try:
+        last_atr = float(atr(df, period).iloc[-1])
+        last_close = float(df['Close'].iloc[-1])
+    except (KeyError, IndexError, ValueError, TypeError):
+        return None
+    if not (last_atr == last_atr) or not (last_close == last_close) or last_close <= 0:
+        return None
+    return round(last_atr / last_close * 100, 2)
+
+
 def rsi(close: pd.Series, period: int = 14) -> pd.Series:
     """
     RSI theo đúng công thức Wilder (RMA), không phải SMA.
