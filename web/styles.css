@@ -1151,7 +1151,14 @@ input { font-family: inherit; }
   margin: -16px -16px 18px;
   padding: 14px 16px;
   border-bottom: 1px solid var(--border);
-  border-left: 3px solid var(--system);
+}
+/* Man Ma dung lai khoi nay (mot nguon ke hoach lenh, 10/12/2026). Le am cua
+   panel chi tiet o day lam khoi lan ra ngoai the "Khop n/4 chien luoc". */
+.recommendation .entry-hint {
+  margin: 16px 0 0;
+  padding: 16px 0 0;
+  border-bottom: 0;
+  border-top: 1px solid var(--border);
 }
 .entry-hint-head {
   display: flex;
@@ -1164,8 +1171,9 @@ input { font-family: inherit; }
   font-weight: 700;
 }
 .entry-hint-tag {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--text-mute);
+  white-space: nowrap;
 }
 .entry-hint-detail {
   font-size: 11px;
@@ -2186,45 +2194,6 @@ kbd {
   line-height: 1.5;
 }
 
-/* Entry levels (Entry/Stop/Target/RR) */
-.rec-levels {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  padding-top: 16px;
-  margin-top: 16px;
-  border-top: 1px solid var(--border);
-}
-.rec-level {
-  padding: 10px 12px;
-  background: var(--bg-base);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  border-left: 3px solid var(--border-strong);
-}
-.rec-level-label {
-  font-size: 10px;
-  color: var(--text-mute);
-  margin-bottom: 4px;
-}
-.rec-level-value {
-  font-family: var(--font-mono);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text);
-}
-.rec-level-sub {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-dim);
-  margin-top: 2px;
-}
-.rec-level-entry  { border-left-color: var(--up);   }
-.rec-level-stop   { border-left-color: var(--down); }
-.rec-level-target { border-left-color: var(--focus); }
-.rec-level-rr     { border-left-color: var(--system-active); }
-
 /* Strategy breakdown grid */
 .analyzer-section-title {
   font-size: 14px;
@@ -2611,8 +2580,7 @@ kbd {
 }
 
 /* "Ban giua phien — khoi luong chua du ngay" la THONG TIN, khong phai canh
-   bao. `--focus` (#4fc3f7) la token cho viec do. Cap mau/nen lay theo khuon
-   `.plan-pullback` da co trong cung tep. */
+   bao. Bo cuc v3 ghi de nen va mau o khoi cuoi tep (chu mo, khong nen). */
 .market-context .mc-intraday {
   color: var(--focus);
   background: rgba(232, 234, 237, .16);
@@ -2918,36 +2886,6 @@ kbd {
   .head-stats { display: none; }
 }
 
-/* ─── Kế hoạch vào lệnh: nói rõ kịch bản, từ chối khi R:R xấu ─── */
-.rec-plan { margin: 10px 0; }
-
-.plan-head {
-  display: flex; align-items: center; gap: 8px;
-  margin-bottom: 8px; flex-wrap: wrap;
-}
-
-.plan-mode {
-  font-size: 10px; font-weight: 700;
-  padding: 3px 8px; border-radius: 3px;
-}
-
-.plan-breakout { background: var(--bg-elev-4);        color: var(--text); }
-.plan-pullback { background: rgba(232, 234, 237,.16); color: var(--focus); }
-.plan-note     { font-size: 11px; color: var(--text-dim); }
-
-/* Kế hoạch R:R kém: làm mờ số liệu để mắt không bị hút vào một lệnh xấu */
-.rec-plan-rejected .rec-levels { opacity: .45; }
-
-/* Cung nhom amber con sot nhu `.mc-warn`: day la canh bao ("ke hoach R:R
-   kem") nen dung `--warning`. */
-.plan-reject {
-  font-size: 11px; line-height: 1.5;
-  color: var(--warning);
-  background: rgba(255, 255, 255, .06);
-  border-left: 3px solid var(--warning);
-  padding: 8px 10px; margin-bottom: 8px; border-radius: 0 3px 3px 0;
-}
-
 /* Đơn vị giá ở tiêu đề cột — cùng gốc với bug sai 1000× ở module định giá:
    đơn vị ngầm định mà không ai viết ra. */
 .th-unit {
@@ -3131,7 +3069,7 @@ kbd {
 .detail-t2 {
   margin: 10px 0 0; padding: 8px 10px; font-size: 12px; line-height: 1.5;
   color: var(--text-dim); background: var(--bg-elev-2);
-  border-left: 2px solid var(--border-strong); border-radius: 0 3px 3px 0;
+  border: 1px solid var(--border); border-radius: 4px;
 }
 .detail-disclaimer { margin: 8px 0 0; font-size: 11px; color: var(--text-mute); }
 
@@ -3528,17 +3466,11 @@ body:not([data-view="scan"]) .mobile-bar { display: none !important; }
    Viền xanh/đỏ dọc mép thẻ là trang trí lặp lại ý của nhãn "Cắt lỗ",
    "Mục tiêu" ngay trong thẻ; giá trị mức giá giữ màu chữ thường vì đó là mức
    tham khảo, không phải biến động giá. */
-.entry-level,
-.rec-level { border-left: 1px solid var(--border); }
+.entry-level { border-left: 1px solid var(--border); }
 .entry-level-buy .entry-level-price,
 .entry-level-stop .entry-level-price { color: var(--text); }
 .warning-list { border-left: 1px solid var(--border); }
 .warning-list li::before { content: '–'; color: var(--text-mute); }
-@media (max-width: 768px) {
-  /* Bốn ô Vào/Cắt lỗ/Chốt lãi/R:R trên một hàng ở 390px làm "1 : 1,6" vỡ
-     dòng. Hai cột. */
-  .rec-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 
 /* Topbar một hàng ở 769–1100px: tên thương hiệu, bốn mục điều hướng và độ
    tươi dữ liệu không đủ chỗ cùng lúc (đo 10/12/2026: "VN-Scanner" vỡ hai

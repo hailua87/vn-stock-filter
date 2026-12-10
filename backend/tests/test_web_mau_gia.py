@@ -73,8 +73,6 @@ SO_DANG_KY = {
     '.entry-level-buy .entry-level-price': 'mức GIÁ vào',
     '.entry-level-stop': 'viền trái đánh dấu mức GIÁ cắt lỗ',
     '.entry-level-stop .entry-level-price': 'mức GIÁ cắt lỗ',
-    '.rec-level-entry': 'viền trái đánh dấu mức GIÁ vào (khối khuyến nghị)',
-    '.rec-level-stop': 'viền trái đánh dấu mức GIÁ cắt lỗ (khối khuyến nghị)',
 
     '.metric-val.up': 'trị số biến động giá',
     '.metric-val.down': 'trị số biến động giá',
