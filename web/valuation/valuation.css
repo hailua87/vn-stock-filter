@@ -4,12 +4,12 @@
 
 :root {
   /* Màu upside (+/−) */
-  --v-buy:         #66bb6a;
-  --v-sell:        #ef5350;
+  --v-buy:         #34c26b;
+  --v-sell:        #f46563;
   /* Loi va canh bao. Tach khoi --v-sell (mau khuyen nghi BAN): mot canh bao ve
      chat luong du lieu khong phai mot khuyen nghi ban, va dung chung token
      nghia la doi mau ban se am tham doi ca mau canh bao. */
-  --v-danger:      #ef5350;
+  --v-danger:      #f46563;
 
   /* Mau muc dinh gia: xem web/shared/quality-view.css */
 
@@ -65,7 +65,6 @@
 
 .val-filters .col-title {
   font-size: 11px;
-  letter-spacing: 0.1em;
   color: var(--text-dim);
   font-weight: 600;
 }
@@ -85,10 +84,8 @@
 
 .fg-label {
   font-size: 11px;
-  letter-spacing: 0.05em;
   color: var(--text-dim);
   font-weight: 600;
-  text-transform: uppercase;
 }
 
 .filter-input, .filter-select {
@@ -211,7 +208,6 @@ input[type=range]::-moz-range-thumb {
   font-size: 11px;
   color: var(--text-dim);
   font-weight: 600;
-  letter-spacing: 0.05em;
   margin-bottom: 6px;
 }
 
@@ -270,10 +266,8 @@ input[type=range]::-moz-range-thumb {
   padding: 8px 10px;
   text-align: left;
   font-size: 10px;
-  letter-spacing: 0.05em;
   color: var(--text-dim);
   font-weight: 600;
-  text-transform: uppercase;
   border-bottom: 1px solid var(--border-strong);
   white-space: nowrap;
 }
@@ -321,7 +315,6 @@ input[type=range]::-moz-range-thumb {
   padding: 2px 8px;
   border-radius: 10px;
   font-size: 10px;
-  letter-spacing: 0.02em;
   display: inline-block;
 }
 
@@ -382,7 +375,6 @@ input[type=range]::-moz-range-thumb {
   border-radius: 8px;
   font-size: 9px;
   font-weight: 600;
-  letter-spacing: 0.02em;
 }
 
 /* ─── Detail Panel (right) ─── */
@@ -444,8 +436,6 @@ input[type=range]::-moz-range-thumb {
 .price-label {
   font-size: 10px;
   color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .price-value {
@@ -479,8 +469,6 @@ input[type=range]::-moz-range-thumb {
 .detail-section-title {
   font-size: 10px;
   color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   font-weight: 600;
   margin-bottom: 8px;
   padding-bottom: 4px;
@@ -605,18 +593,18 @@ input[type=range]::-moz-range-thumb {
 
 /* Demo = dữ liệu bịa → cảnh báo mạnh nhất, không được để lẫn với data thật */
 .demo-banner--danger {
-  background: #7f1d1d;
-  color: #fff;
-  border-bottom: 1px solid #b91c1c;
+  background: rgba(244, 101, 99, 0.12);
+  color: var(--text);
+  border-bottom: 1px solid var(--v-danger);
 }
 
 .demo-banner--danger code { background: rgba(0, 0, 0, .35); color: #fff; }
 
 /* Stale = data thật nhưng cũ */
 .demo-banner--warn {
-  background: #78350f;
-  color: #fff;
-  border-bottom: 1px solid #b45309;
+  background: var(--bg-elev-2);
+  color: var(--text);
+  border-bottom: 1px solid var(--border-strong);
 }
 
 .demo-banner--warn code { background: rgba(0, 0, 0, .35); color: #fff; }
@@ -650,3 +638,10 @@ input[type=range]::-moz-range-thumb {
 /* Mien tru trach nhiem: dung ban chung o web/styles.css (mot dong, mo rong
    duoc bang <details>). Ban ghi de cu o day cao 70px va khong co kieu cho
    <summary> nen van ban van chay thanh ba dong. */
+
+/* Bố cục v3: topbar có thêm bốn mục điều hướng, nên dải số đếm theo mức
+   định giá chỉ còn chỗ từ 1280px. Dưới đó số đếm vẫn ở các chip lọc mức
+   định giá ngay trong trang. */
+@media (max-width: 1279px) {
+  .topbar-center { display: none; }
+}

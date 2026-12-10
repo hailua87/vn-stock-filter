@@ -40,7 +40,7 @@
 
 /* ─── Bộ lọc ─── */
 .wl-filters .fg { margin-bottom: 14px; }
-.wl-filters .fg-label { display: block; font-size: 11px; color: var(--text-mute); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+.wl-filters .fg-label { display: block; font-size: 11px; color: var(--text-mute); margin-bottom: 4px; }
 .wl-input {
   width: 100%; box-sizing: border-box; padding: 6px 8px;
   background: var(--bg-base); color: var(--text);
@@ -80,4 +80,57 @@
   .wl-tab { padding: 5px 8px; font-size: 12px; }
   .wl-filters .col-body { grid-template-columns: 1fr; padding: 8px 12px; }
   .topbar-center.wl-stats { display: none; }
+}
+
+/* ─── Bố cục v3 (10/12/2026): mỗi mã một thẻ trên điện thoại ────────────
+   Bảng 7 cột ở 390px phải cuộn ngang, nên người đọc không bao giờ thấy cùng
+   lúc mã, trạng thái và bốn chiều điểm. Dưới 600px mỗi hàng thành một thẻ:
+     Mã ........................ Định giá
+     Trạng thái · lý do
+     Chất lượng   Tăng trưởng
+     Quản trị     Chống chịu
+   Vẫn là <table> trong DOM (sắp xếp, chọn hàng, bàn phím giữ nguyên); chỉ
+   đổi cách hiển thị. Nhãn từng chiều lấy từ `data-label` vì <thead> bị ẩn. */
+@media (max-width: 600px) {
+  .wl-table thead { display: none; }
+  .wl-table, .wl-table tbody { display: block; width: 100%; }
+  .wl-table tr[data-ticker] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "ma   band"
+      "st   st"
+      "d1   d2"
+      "d3   d4";
+    gap: 10px 16px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .wl-table tr[data-ticker] > td { display: block; padding: 0; border: 0; min-width: 0; max-width: none; }
+  .wl-table tr[data-ticker] > td:nth-child(1) { grid-area: ma; }
+  .wl-table tr[data-ticker] > td:nth-child(2) { grid-area: st; }
+  .wl-table tr[data-ticker] > td:nth-child(3) { grid-area: d1; }
+  .wl-table tr[data-ticker] > td:nth-child(4) { grid-area: d2; }
+  .wl-table tr[data-ticker] > td:nth-child(5) { grid-area: d3; }
+  .wl-table tr[data-ticker] > td:nth-child(6) { grid-area: d4; }
+  .wl-table tr[data-ticker] > td.wl-band { grid-area: band; justify-self: end; text-align: right; }
+  .wl-table td.wl-dim::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    color: var(--text-mute);
+  }
+  .wl-table .wl-reason { -webkit-line-clamp: 3; }
+  .wl-dashboard .val-table-container { overflow-x: visible; }
+}
+@media (max-width: 600px) {
+  /* Tìm mã và mô hình trên MỘT hàng, như wireframe. Nhãn vẫn còn cho trình
+     đọc màn hình (mỗi ô có <label for>), chỉ ẩn khỏi mắt. */
+  .wl-filters .col-body { grid-template-columns: 1fr 1fr; padding: 8px 16px; }
+  .wl-filters .fg-label {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .topbar-right .wl-nav { margin-left: auto; }
 }

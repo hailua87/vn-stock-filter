@@ -147,8 +147,9 @@ export async function runFunctional(page, isMobile, base) {
     if (canScroll)
       rec('tab:cuon-den-cuoi-duoc', Math.abs(sc.after - sc.max) <= 1,
           `dat=${sc.max} doc lai=${sc.after}`);
-    // Tab cuoi phai TOI DUOC bang cuon
-    const last = await page.$eval('.strat-tab[data-strategy="analyzer"]', el => {
+    // Tab cuoi phai TOI DUOC bang cuon. Bo cuc v3: chip cuoi la "Ket hop"
+    // (combined); "Phan tich ma" da thanh muc "Ma" cua dieu huong chinh.
+    const last = await page.$eval('.strat-tab[data-strategy="combined"]', el => {
       const r = el.getBoundingClientRect();
       const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
       return { self: h === el || el.contains(h), w: Math.round(r.width),
@@ -161,7 +162,7 @@ export async function runFunctional(page, isMobile, base) {
   // ── 4. Tab Phan tich ma: o nhap khong bi che ──
   await load();
   try {
-    await page.click('.strat-tab[data-strategy="analyzer"]', { timeout: 4000 });
+    await page.click('.main-nav [data-view="ma"]', { timeout: 4000 });
     await settle(page);
     // M1 (13/10/2026): o nhap KHONG con tren topbar. No nam dau than
     // `#analyzer-view`, va khoi do duoc an/hien thay cho co `hidden` cu.
@@ -275,6 +276,28 @@ export async function runFunctional(page, isMobile, base) {
     rec('mobile:topbar-khong-qua-125px', !!tb && tb.h <= 125,
         tb ? `h=${tb.h} so_hang=${tb.so_hang} (nguong 125)` : 'loi',
         tb ? { h: tb.h } : null);
+
+    // Bo cuc v3: thanh dieu huong co dinh o day. probe.mjs bo qua phan no che
+    // khi trang dang o dau; o day hoi cau that: cuon HET trang thi phan tu cuoi
+    // (dong mien tru trach nhiem) phai nam tron TREN thanh day. Thieu
+    // `padding-bottom` cua body thi dong do nam vinh vien sau thanh day.
+    const cuoi = await page.evaluate(async () => {
+      // Trang cuon bang <body> (html, body { height: 100% } + overflow: auto
+      // o <=1024px), KHONG bang cua so: `window.scrollTo` o day khong lam gi
+      // va phep kiem do oan — da mac dung loi do khi viet phep kiem nay. Cuon
+      // ca hai cho chac.
+      for (const e of [document.scrollingElement, document.body]) e.scrollTop = e.scrollHeight;
+      await new Promise(r => setTimeout(r, 150));
+      const nav = document.querySelector('.main-nav');
+      const ft = document.querySelector('.site-disclaimer');
+      if (!nav || !ft) return null;
+      const n = nav.getBoundingClientRect(), f = ft.getBoundingClientRect();
+      return { navTop: Math.round(n.top), ftBottom: Math.round(f.bottom),
+               coDinh: getComputedStyle(nav).position === 'fixed' };
+    }).catch(() => null);
+    rec('mobile:noi-dung-cuoi-tren-thanh-day',
+        !!cuoi && cuoi.coDinh && cuoi.ftBottom <= cuoi.navTop + 1,
+        cuoi ? `footer.bottom=${cuoi.ftBottom} nav.top=${cuoi.navTop} coDinh=${cuoi.coDinh}` : 'loi');
   }
 
   // ── 6. Bieu do ba tang o man Chi tiet ma ──
@@ -291,7 +314,7 @@ export async function runFunctional(page, isMobile, base) {
   if (vpw >= 1400 || vpw <= 430) {
     await load();
     try {
-      await page.click('.strat-tab[data-strategy="analyzer"]', { timeout: 4000 });
+      await page.click('.main-nav [data-view="ma"]', { timeout: 4000 });
       await page.waitForTimeout(1200);
       await page.click('.analyzer-quick-btn[data-ticker="FPT"]', { timeout: 4000 });
       await page.waitForSelector('#analyzer-chart .cd-wrap', { timeout: 15000 });

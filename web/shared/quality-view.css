@@ -10,10 +10,14 @@
 :root {
   /* Mức định giá (blueprint §9). Không dùng xanh lá/đỏ: §11.3 dành các màu đó
      cho giá, và mức định giá không phải tín hiệu mua/bán (§16). */
-  --band-attractive:    #4fc3f7;
-  --band-fair:          #9fa8da;
-  --band-expensive:     #ffb74d;
-  --band-not-available: #78909c;
+  /* Bảng màu v3 (10/12/2026): thang độ sáng thay cho xanh dương / tím / cam.
+     Cam cũ (#ffb74d) gần như trùng màu GIÁ THAM CHIẾU, xanh dương cũ là màu
+     nhấn đã bỏ. Bốn mức phân biệt bằng độ sáng VÀ kiểu ô (đặc / viền liền /
+     viền đứt), cùng cách mã hóa với trạng thái watchlist ngay dưới. */
+  --band-attractive:    #e8eaed;
+  --band-fair:          #a3abb5;
+  --band-expensive:     #c4c9d0;
+  --band-not-available: #8a929c;
 }
 
 /* Trạng thái watchlist mã hóa bằng kiểu viền/tô, không bằng màu (§11.3):
@@ -69,13 +73,13 @@
   border-radius: 4px;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.04em;
   text-align: center;
   min-width: 90px;
 }
 .band-ATTRACTIVE    { background: var(--band-attractive);    color: var(--bg-base); }
 .band-FAIR          { background: var(--band-fair);          color: var(--bg-base); }
-.band-EXPENSIVE     { background: var(--band-expensive);     color: var(--bg-base); }
+.band-EXPENSIVE     { background: transparent; color: var(--band-expensive);
+                      border: 1px solid var(--band-expensive); }
 .band-NOT_AVAILABLE { background: transparent; color: var(--band-not-available);
                       border: 1px dashed var(--band-not-available); }
 

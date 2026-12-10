@@ -116,7 +116,8 @@ async function choOnDinh(page) {
   const coFont = () => page.evaluate(() => {
     const co = (ten) => [...document.fonts].some(
       f => new RegExp(ten, 'i').test(f.family) && f.status === 'loaded');
-    return co('Inter') && co('JetBrains');
+    // Bo cuc v3 (10/12/2026) bo JetBrains Mono: mot ho phong Inter.
+    return co('Inter');
   });
   let fontOk = await coFont();
   for (let i = 0; i < 40 && !fontOk; i++) {     // tran 40 x 250ms = 10s
@@ -156,8 +157,8 @@ async function choOnDinh(page) {
 // dong that trong gio giao dich.
 const CHU_GHIM = {
   '#clock': '00:00:00 ICT',
-  '#live-text': 'GIỮA PHIÊN 01/01 00:00',
-  '#market-text': 'ĐANG GIAO DỊCH',
+  '#live-text': 'Giữa phiên 01/01 00:00',
+  '#market-text': 'Đang giao dịch',
 };
 
 async function dongBangChuDong(page) {
@@ -277,7 +278,7 @@ MAY CHU CHET giua chung tai ${khoa}. Dung ngay.`);
         // khung nay deu do bang phong du phong nen khong so sanh duoc.
         entry.thieuFont = true;
         entry.errors.push(
-          'THIEU FONT WEB sau 10s — Inter/JetBrains Mono khong dung duoc. ' +
+          'THIEU FONT WEB sau 10s — Inter khong dung duoc. ' +
           'Phong du phong rong hon ~10% nen MOI so do bo cuc deu lech. ' +
           'diff.mjs se tu choi so sanh.');
       } else if (!onDinh) {
