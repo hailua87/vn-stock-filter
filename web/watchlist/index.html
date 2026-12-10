@@ -17,29 +17,40 @@
      ngoai chan render, them 200-400ms LCP va lam trang hong khi bi chan mang.
      media="print" cho tai voi do uu tien thap, onload doi lai thanh "all". -->
 <link rel="stylesheet" media="print" onload="this.media='all'"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <noscript><link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
 </head>
-<body>
+<body data-view="watchlist">
 
 <header class="topbar">
   <div class="topbar-left">
-    <div class="brand">
-      <span class="brand-mark">●</span>
-      <span class="brand-name">VN-SCANNER</span>
-    </div>
-    <span class="page-title">/ Watchlist dài hạn</span>
+    <div class="brand"><span class="brand-name">VN-Scanner</span></div>
   </div>
-
-  <div class="topbar-center wl-stats" id="wl-stats" aria-label="Số mã theo trạng thái">
-    <span class="stat-num" id="stat-total">—</span><span class="stat-lbl">mã</span>
-    <span class="stat-date" id="stat-date">—</span>
-  </div>
-
+  <nav class="main-nav" aria-label="Điều hướng chính">
+    <a class="nav-item" href="../index.html#hom-nay">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>
+      <span>Hôm nay</span>
+    </a>
+    <a class="nav-item" href="../index.html">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+      <span>Scan</span>
+    </a>
+    <a class="nav-item active" href="../watchlist/index.html" aria-current="page">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
+      <span>Watchlist</span>
+    </a>
+    <a class="nav-item" href="../index.html#ma">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>
+      <span>Mã</span>
+    </a>
+  </nav>
   <div class="topbar-right">
-    <a href="../index.html" class="link-btn wl-nav">← Scanner</a>
-    <a href="../valuation/index.html" class="link-btn wl-nav">Định giá</a>
+    <div class="topbar-center wl-stats" id="wl-stats" aria-label="Số mã theo trạng thái">
+      <span class="stat-num" id="stat-total">—</span><span class="stat-lbl">mã</span>
+      <span class="stat-date" id="stat-date">—</span>
+    </div>
+    <a href="../valuation/index.html" class="link-btn wl-nav">Định giá chi tiết</a>
   </div>
 </header>
 

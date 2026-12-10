@@ -134,7 +134,7 @@ def test_bo_do_doc_duoc_ca_hai_phia():
     """
     th = _thead()
     assert len(th) == SO_COT, f'đọc được {len(th)} <th>'
-    assert [t[1] for t in th[:4]] == ['#', 'MÃ', 'SÀN', 'GIÁ nghìn đ'], \
+    assert [t[1] for t in th[:4]] == ['#', 'Mã', 'Sàn', 'Giá nghìn đ'], \
         f'nhãn cột đầu không như mong đợi: {[t[1] for t in th[:4]]}'
     mau = _mau_hang()
     assert sorted(len(v) for v in mau.values()) == [17, 18, 18], \

@@ -178,6 +178,15 @@ export const PROBE = () => {
     if (x < 0 || y < 0 || x > vw || y > vh) continue;
     const hit = document.elementFromPoint(x, y);
     if (!hit || hit === el || el.contains(hit) || hit.contains(el)) continue;
+    // Bo cuc v3 (10/12/2026): `.main-nav` o <=768px la thanh CO DINH o day
+    // man hinh. No che noi dung dang cuon ben duoi theo dung thiet ke — giong
+    // moi thanh tab day cua ung dung dien thoai. Dem no la "chong lan" thi
+    // khung mobile nao cung do, bat ke trang dung hay sai.
+    // Cau hoi that la "cuon het trang thi noi dung cuoi co nho len khoi thanh
+    // day khong" — phep kiem `mobile:noi-dung-cuoi-tren-thanh-day` trong
+    // functional.mjs hoi dung cau do.
+    const nav = hit.closest && hit.closest('.main-nav');
+    if (nav && getComputedStyle(nav).position === 'fixed') continue;
     const cs = getComputedStyle(el), ch = getComputedStyle(hit);
     overlap.push({
       covered: id(el), coveredText: (el.textContent || '').trim().slice(0, 30),

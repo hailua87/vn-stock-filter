@@ -53,6 +53,8 @@ SO_DANG_KY = {
     '.signal-table tbody td.up': 'ô ±1D/±5D trong bảng giá',
     '.signal-table tbody td.down': 'ô ±1D/±5D trong bảng giá',
     '.today-table td.up': 'ô biến động giá ở tab Hôm nay',
+    '.signal-table tbody td span.up': 'ô ±1D: renderChange1D gắn lớp lên span trong ô',
+    '.signal-table tbody td span.down': 'ô ±1D: renderChange1D gắn lớp lên span trong ô',
     '.today-table td.down': 'ô biến động giá ở tab Hôm nay',
 
     '.limit-up': 'giá trần — tím, một trong 5 trạng thái giá',
