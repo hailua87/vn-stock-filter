@@ -41,7 +41,7 @@ from typing import Optional
 import pandas as pd
 
 from .indicators_ext import compute_ichimoku, detect_recent_cross_up
-from ..indicators import rsi_last
+from ..indicators import rsi_last, atr_pct_last
 
 log = logging.getLogger(__name__)
 
@@ -301,6 +301,7 @@ def evaluate(df: pd.DataFrame, ticker: str,
         'change_5d_pct': round((df['Close'].iloc[-1] / df['Close'].iloc[-6] - 1) * 100, 2),
         'vol_ratio': round(vol_ratio, 2),
         'rsi14': round(rsi14_val, 1),
+        'atr_pct': atr_pct_last(df),
         'suspicious_data': bool(suspicious_data),
         'upcoming_event': event_warning,
         'supports': sr['supports'],
