@@ -1,71 +1,76 @@
 /* ════════════════════════════════════════════════════════════
-   VN Stock Scanner — Trading Terminal Dashboard
-   3-Column Single-Screen Layout · Dark Mode · Bloomberg-Inspired
+   VN Stock Scanner — giao diện tối, bảng màu v3 (10/12/2026)
+
+   Nguyên tắc bảng màu v3:
+   - Nền và chữ là thang xám trung tính, KHÔNG có màu nhấn. Mục đang chọn,
+     tiêu điểm và nút chính phân biệt bằng độ sáng. Xanh dương nhấn cũ
+     (#4fc3f7) dễ lẫn với màu giá sàn nên đã bỏ; --focus nay là trắng.
+   - Màu chỉ dành cho 5 trạng thái giá (tăng, giảm, trần, sàn, tham chiếu).
+   - Đo 10/12/2026: mọi token chữ và giá đạt từ 4,5:1 trên mọi nền
+     --bg-base … --bg-elev-4. Nền thấp nhất là --bg-elev-4 (#252a32):
+     --text-mute 4,58:1, --down 4,73:1. Làm sáng nền này hơn nữa thì hai
+     token đó tụt dưới AA — #2b313a đã thử và chỉ được 4,16 / 4,30.
    ════════════════════════════════════════════════════════════ */
 
 :root {
   /* ─── Base (Material Design Dark Charcoal — HIGH CONTRAST PALETTE) ─── */
-  --bg-base:    #0e1117;       /* main background — TABLE area (deepest) */
-  --bg-elev-1:  #1f242e;       /* SIDE PANELS (filters + detail) — clearly lighter */
-  --bg-elev-2:  #2a3040;       /* table header, panel headers */
+  --bg-base:    #0f1216;       /* main background — TABLE area (deepest) */
+  --bg-elev-1:  #171b21;       /* SIDE PANELS (filters + detail) — clearly lighter */
+  --bg-elev-2:  #1f242c;       /* table header, panel headers */
   /* Nen hang CHON toi hon hover, CO CHU Y.
      Do 29/08/2026: nen cu #353b4c la ca xau nhat cua moi mau trong bang, keo
      --down, --up, --limit-up, .upside-neg va badge SELL xuong duoi AA.
      Phan biet hover/chon dua vao vach 5px trai + font-weight 500
      (styles.css:727-735), khong dua vao do sang nen — nen dao chieu khong mat
      tin hieu nao.
-     #1A1F29 chon thay vi #1E2430 vi --down can L <= 0.0169 moi dat 4.5
-     (4.74x vs 4.46x). */
-  --bg-elev-3:  #1A1F29;       /* active/selected row, hover */
-  --bg-elev-4:  #424859;       /* modals, focused inputs */
-  --bg-zebra:   #131720;       /* alternating table rows - subtle */
+     Bang mau v3 (10/12/2026): #1c2027, --down 5,36:1, --text-mute 5,19:1. */
+  --bg-elev-3:  #1c2027;       /* active/selected row, hover */
+  --bg-elev-4:  #252a32;       /* modals, focused inputs */
+  --bg-zebra:   #13161b;       /* alternating table rows - subtle */
 
   /* ─── Borders (more visible) ─── */
   --border:        rgba(255, 255, 255, 0.10);
   --border-strong: rgba(255, 255, 255, 0.22);
-  --border-accent: rgba(79, 195, 247, 0.5);
+  --border-accent: rgba(232, 234, 237, 0.35);
 
   /* ─── Text (higher contrast) ─── */
-  --text:       #f5f7fa;       /* primary — bright white */
-  --text-dim:   #b0b8c4;       /* secondary — clearer */
-  /* Do that tren nen bang: #78818f chi duoc 3,95:1 tren --bg-elev-1 va
-     3,34:1 tren --bg-elev-2 — duoi 4,5:1. Chu thich cu ghi "still readable"
-     la noi theo cam giac, khong theo so do. #919aa8 dat 4,63:1 o nen te nhat
-     va van toi hon --text-dim nen thu bac ba cap chu khong doi. */
-  --text-mute:  #919aa8;
+  --text:       #e8eaed;       /* primary — bright white */
+  --text-dim:   #a3abb5;       /* secondary — clearer */
+  /* Bac chu thu ba. Bang mau v3: 4,58:1 o nen te nhat (--bg-elev-4). */
+  --text-mute:  #8a929c;
 
   /* ─── Trading colors (ONLY for price/trend) ─── */
-  --up:         #26a69a;
-  --up-soft:    rgba(38, 166, 154, 0.12);
-  --down:       #ef5350;
-  --down-soft:  rgba(239, 83, 80, 0.12);
+  --up:         #34c26b;
+  --up-soft:    rgba(52, 194, 107, 0.12);
+  --down:       #f46563;
+  --down-soft:  rgba(244, 101, 99, 0.12);
 
   /* ─── System colors (NEUTRAL ONLY — no amber/gold) ─── */
-  --system:        #78909c;    /* neutral blue-gray for buttons */
-  --system-active: #b0bec5;    /* active state (light gray) */
-  --focus:         #4fc3f7;    /* focus highlight (cool blue, info) */
-  --warning:       #b0bec5;    /* events — NEUTRAL gray (was amber #ffa726) */
+  --system:        #8a929c;    /* neutral blue-gray for buttons */
+  --system-active: #c4c9d0;    /* active state (light gray) */
+  --focus:         #e8eaed;    /* focus highlight (cool blue, info) */
+  --warning:       #a3abb5;    /* events — NEUTRAL gray (was amber #ffa726) */
   /* Loi va canh bao. CUNG GIA TRI voi --down nhung la token RIENG: loi khong
      phai mot trang thai gia, va dung chung token nghia la doi mau giam gia se
      am tham doi ca mau loi. Giu mau do o day la CO Y — do la quy uoc chung cho
      loi, va loi hien o panel rieng chu khong trong bang gia nen khong lan voi
      chieu giam. */
-  --danger:        #ef5350;
+  --danger:        #f46563;
 
   /* ─── Criteria pill colors (for legend) ─── */
-  --cat-squeeze: #ec407a;      /* pink — Nén */
-  --cat-flow:    #5c6bc0;      /* indigo — Dòng tiền */
-  --cat-trend:   #66bb6a;      /* green-trend — category not price */
-  --cat-event:   #b0bec5;      /* NEUTRAL gray (was amber) — Sự kiện */
+  --cat-squeeze: #e57399;      /* pink — Nén */
+  --cat-flow:    #8c9eff;      /* indigo — Dòng tiền */
+  --cat-trend:   #80cbc4;      /* green-trend — category not price */
+  --cat-event:   #a3abb5;      /* NEUTRAL gray (was amber) — Sự kiện */
 
   /* ─── Rating tags (neutral, no amber) ─── */
   /* #26a69a la DUNG hex cua --up. Mot nhan xep hang mang y nguyen sac gia
      tang thi tren bang gia no doc nhu mot o gia, du token co ten khac.
      Doi sang thang xanh phi-gia (--cat-trend va mot bac sang hon). */
-  --rating-aplus: #66bb6a;     /* green — strongest (phi gia) */
-  --rating-a:     #9ccc65;     /* light green-yellow */
-  --rating-b:     #b0bec5;     /* neutral gray (was amber) */
-  --rating-c:     #546e7a;     /* dim */
+  --rating-aplus: #e8eaed;     /* green — strongest (phi gia) */
+  --rating-a:     #c4c9d0;     /* light green-yellow */
+  --rating-b:     #a3abb5;     /* neutral gray (was amber) */
+  --rating-c:     #8a929c;     /* dim */
 
   /* ─── Typography ─── */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
@@ -128,7 +133,7 @@ input { font-family: inherit; }
      Chan o day chu khong go min-height: go se tra san ve auto nhung bo luon y
      dinh "topbar gon 48px" cua khoi 768px. */
   flex-shrink: 0;
-  background: linear-gradient(180deg, var(--bg-elev-2) 0%, var(--bg-elev-1) 100%);
+  background: var(--bg-elev-1);
   border-bottom: 2px solid var(--border-strong);
   box-shadow: 0 4px 12px rgba(0,0,0,0.5);
   display: flex;
@@ -358,8 +363,8 @@ input { font-family: inherit; }
 
 /* Demo banner */
 .demo-banner {
-  background: rgba(255, 167, 38, 0.08);
-  border-bottom: 1px solid rgba(255, 167, 38, 0.2);
+  background: rgba(163, 171, 181, 0.08);
+  border-bottom: 1px solid rgba(163, 171, 181, 0.2);
   padding: 8px 16px;
   font-size: 11px;
   color: var(--warning);
@@ -865,7 +870,7 @@ input { font-family: inherit; }
 .signal-table tbody tr.selected,
 .signal-table tbody tr.selected:hover {
   background: var(--bg-elev-3);
-  box-shadow: inset 5px 0 0 var(--focus), 0 0 0 1px rgba(79,195,247,0.3);
+  box-shadow: inset 5px 0 0 var(--focus), 0 0 0 1px rgba(232, 234, 237,0.3);
 }
 /* Hang chon KHONG lam phang phan cap bac.
    Ban cu: `tr.selected td { color: var(--text); font-weight: 500 }`. Do cu the
@@ -874,7 +879,7 @@ input { font-family: inherit; }
    mong hon o cac hang khac, dung nguoc voi y do.
    Hang chon da co du tin hieu ma khong can dong toi chu:
      - vach 5px trai  inset 5px 0 0 var(--focus)
-     - vien xanh nhat 0 0 0 1px rgba(79,195,247,.3)
+     - vien xanh nhat 0 0 0 1px rgba(232, 234, 237,.3)
      - nen toi hon    --bg-elev-3 (#1A1F29)
    Nen bo han quy tac do. */
 .signal-table tbody td {
@@ -982,10 +987,10 @@ input { font-family: inherit; }
   letter-spacing: 0.02em;
   font-family: var(--font-mono);
 }
-.rating-tag.aplus { background: rgba(102, 187, 106, 0.2); color: var(--rating-aplus); }
-.rating-tag.a     { background: rgba(102, 187, 106, 0.2); color: var(--rating-a); }
-.rating-tag.b     { background: rgba(176, 190, 197, 0.15); color: var(--rating-b); }
-.rating-tag.c     { background: rgba(84, 110, 122, 0.2); color: var(--rating-c); }
+.rating-tag.aplus { background: rgba(232, 234, 237, 0.2); color: var(--rating-aplus); }
+.rating-tag.a     { background: rgba(232, 234, 237, 0.2); color: var(--rating-a); }
+.rating-tag.b     { background: rgba(163, 171, 181, 0.15); color: var(--rating-b); }
+.rating-tag.c     { background: rgba(138, 146, 156, 0.2); color: var(--rating-c); }
 
 /* Criteria pills */
 .criteria-pills {
@@ -1293,7 +1298,7 @@ input { font-family: inherit; }
 .fibo-resistance .fibo-price { color: var(--down); font-weight: 600; }
 .fibo-support .fibo-price    { color: var(--up); font-weight: 600; }
 .fibo-row.golden {
-  background: rgba(255, 167, 38, 0.08);
+  background: rgba(163, 171, 181, 0.08);
   border-left: 2px solid var(--warning);
 }
 .fibo-row.golden .fibo-label {
@@ -1317,7 +1322,7 @@ input { font-family: inherit; }
   display: inline-block;
   margin-left: 4px;
   padding: 0 4px;
-  background: rgba(255, 167, 38, 0.2);
+  background: rgba(163, 171, 181, 0.2);
   color: var(--warning);
   font-size: 8px;
   border-radius: 1px;
@@ -1356,8 +1361,8 @@ input { font-family: inherit; }
 
 /* Event warning in detail */
 .event-callout {
-  background: rgba(255, 167, 38, 0.08);
-  border: 1px solid rgba(255, 167, 38, 0.2);
+  background: rgba(163, 171, 181, 0.08);
+  border: 1px solid rgba(163, 171, 181, 0.2);
   border-radius: 2px;
   padding: 10px 12px;
   font-size: 11px;
@@ -1367,8 +1372,8 @@ input { font-family: inherit; }
 
 /* TK Cross callout — special Ichimoku highlight */
 .tk-cross-callout {
-  background: linear-gradient(135deg, rgba(255, 167, 38, 0.12), rgba(79, 195, 247, 0.08));
-  border: 1px solid rgba(255, 167, 38, 0.3);
+  background: var(--bg-elev-2);
+  border: 1px solid rgba(163, 171, 181, 0.3);
   border-left: 3px solid var(--warning);
   border-radius: 2px;
   padding: 12px 14px;
@@ -1398,7 +1403,7 @@ input { font-family: inherit; }
   font-family: var(--font-mono);
   color: var(--text-dim);
   padding-top: 8px;
-  border-top: 1px solid rgba(255, 167, 38, 0.15);
+  border-top: 1px solid rgba(163, 171, 181, 0.15);
 }
 .tk-cross-values strong {
   color: var(--text);
@@ -1863,8 +1868,8 @@ kbd {
   border-color: var(--border-strong);
 }
 .combined-strat-row:has(input:checked) {
-  background: rgba(79, 195, 247, 0.06);
-  border-color: rgba(79, 195, 247, 0.3);
+  background: rgba(232, 234, 237, 0.06);
+  border-color: rgba(232, 234, 237, 0.3);
 }
 .combined-strat-check {
   margin: 0;
@@ -1902,12 +1907,12 @@ kbd {
   border-radius: 2px;
   white-space: nowrap;
 }
-.strat-badge-pb  { background: rgba(236, 64, 122, 0.18);   color: #f48fb1; border: 1px solid rgba(236, 64, 122, 0.4); }
-.strat-badge-gcl { background: rgba(102, 187, 106, 0.18);  color: #a5d6a7; border: 1px solid rgba(102, 187, 106, 0.4); }
+.strat-badge-pb  { background: transparent; color: var(--text-dim); border: 1px solid var(--border-strong); }
+.strat-badge-gcl { background: transparent; color: var(--text-dim); border: 1px solid var(--border-strong); }
 /* Badge nhan dang chien luoc, dat canh badge Ichimoku mau cham. Dung sac
    phi-gia (--cat-trend #66bb6a) chu khong phai teal cua --up. */
-.strat-badge-gcs { background: rgba(102, 187, 106, 0.18); color: #a5d6a7; border: 1px solid rgba(102, 187, 106, 0.4); }
-.strat-badge-ich { background: rgba(92, 107, 192, 0.18);   color: #9fa8da; border: 1px solid rgba(92, 107, 192, 0.4); }
+.strat-badge-gcs { background: transparent; color: var(--text-dim); border: 1px solid var(--border-strong); }
+.strat-badge-ich { background: transparent; color: var(--text-dim); border: 1px solid var(--border-strong); }
 
 /* Combined view: STRATEGY column */
 .col-strategies {
@@ -2180,7 +2185,7 @@ kbd {
 .recommendation.rec-buy        { border-left: 4px solid var(--system-active); background: rgba(255, 255, 255, 0.03); }
 .recommendation.rec-watch      { border-left: 4px solid var(--system); }
 .recommendation.rec-weak       { border-left: 4px solid var(--text-mute); }
-.recommendation.rec-avoid      { border-left: 4px solid var(--danger); background: rgba(239, 83, 80, 0.04); }
+.recommendation.rec-avoid      { border-left: 4px solid var(--danger); background: rgba(244, 101, 99, 0.04); }
 .recommendation.rec-no-data    { border-left: 4px solid var(--border-strong); }
 
 .rec-stars {
@@ -2510,17 +2515,17 @@ kbd {
 
 /* Turnaround chip - special highlight */
 .chip-turnaround.active {
-  background: linear-gradient(90deg, var(--cat-trend) 0%, var(--focus) 100%);
+  background: var(--text-dim);
   color: var(--bg-base);
   font-weight: 700;
-  box-shadow: 0 2px 6px rgba(102, 187, 106, 0.4);
+  box-shadow: 0 2px 6px rgba(232, 234, 237, 0.4);
 }
 .chip-turnaround:not(.active) {
-  border: 1px dashed rgba(79, 195, 247, 0.4);
+  border: 1px dashed rgba(232, 234, 237, 0.4);
 }
 .chip-turnaround:not(.active):hover {
   border-color: var(--focus);
-  background: rgba(79, 195, 247, 0.08);
+  background: rgba(232, 234, 237, 0.08);
 }
 
 /* Turnaround badge in row (when filter not active, show on matching rows) */
@@ -2529,7 +2534,7 @@ kbd {
   font-size: 9px;
   font-weight: 700;
   padding: 2px 6px;
-  background: linear-gradient(90deg, var(--cat-trend) 0%, var(--focus) 100%);
+  background: var(--text-dim);
   color: var(--bg-base);
   border-radius: 3px;
   margin-left: 6px;
@@ -2539,13 +2544,13 @@ kbd {
 
 /* Turnaround callout in detail panel */
 .turnaround-callout {
-  background: linear-gradient(135deg, rgba(102,187,106,0.12) 0%, rgba(79,195,247,0.10) 100%);
+  background: var(--bg-elev-2);
   border: 1px solid var(--cat-trend);
   border-left: 4px solid var(--cat-trend);
   border-radius: 4px;
   padding: 12px 14px;
   margin-bottom: 12px;
-  box-shadow: 0 0 16px rgba(102, 187, 106, 0.25);
+  box-shadow: 0 0 16px rgba(232, 234, 237, 0.25);
 }
 .turnaround-title {
   font-size: 13px;
@@ -2591,7 +2596,7 @@ kbd {
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
-.ma-THOAT    { background: rgba(239, 83, 80, 0.18); color: var(--danger); }
+.ma-THOAT    { background: rgba(244, 101, 99, 0.18); color: var(--danger); }
 .ma-GIAM     { background: var(--bg-elev-4);        color: var(--text); }
 .ma-CHOT_LOI { background: var(--bg-elev-4);        color: var(--text); }
 .ma-MUA_1    { background: var(--bg-elev-3);        color: var(--text-dim); }
@@ -2695,7 +2700,7 @@ kbd {
    `.plan-pullback` da co trong cung tep. */
 .market-context .mc-intraday {
   color: var(--focus);
-  background: rgba(79, 195, 247, .16);
+  background: rgba(232, 234, 237, .16);
   padding: 2px 8px;
   border-radius: 3px;
 }
@@ -2869,7 +2874,7 @@ kbd {
 /* Tương phản: --rating-c #546e7a trên nền #0e1117 chỉ đạt ~2,9:1, dưới chuẩn
    WCAG AA (4,5:1). Nâng lên mức đọc được mà vẫn giữ vai trò "mờ nhất". */
 :root {
-  --rating-c: #7d8b96;
+  --rating-c: #8a929c;
 }
 
 /* Vùng cảm ứng tối thiểu 44×44px theo khuyến nghị của Apple/WCAG 2.5.5.
@@ -2896,9 +2901,9 @@ kbd {
   /* Màu lấy theo bảng điện thật (SSI/VNDirect/VPS), KHÔNG dùng sắc pastel:
      ở cỡ chữ 12px trên nền đen, tím lavender nhạt (#c77dff) đọc ra gần như
      trắng — mất hẳn ý nghĩa cảnh báo. */
-  --limit-up:   #e040fb;   /* tím đậm — giá trần */
-  --limit-down: #22d3ee;   /* xanh lơ — giá sàn (tách khỏi --focus xanh dương) */
-  --limit-ref:  #ffca28;   /* vàng — giá tham chiếu */
+  --limit-up:   #d66bf5;   /* tím đậm — giá trần */
+  --limit-down: #38c6e8;   /* xanh lơ — giá sàn (tách khỏi --focus xanh dương) */
+  --limit-ref:  #f2c230;   /* vàng — giá tham chiếu */
 }
 
 /* Trần/sàn hiển thị dạng "chip" có nền mờ, giống bảng điện tô cả ô.
@@ -2913,14 +2918,14 @@ kbd {
 
 .limit-up {
   color: var(--limit-up);
-  background: rgba(224, 64, 251, .16);
-  box-shadow: inset 0 0 0 1px rgba(224, 64, 251, .35);
+  background: rgba(214, 107, 245, .16);
+  box-shadow: inset 0 0 0 1px rgba(214, 107, 245, .35);
 }
 
 .limit-down {
   color: var(--limit-down);
-  background: rgba(34, 211, 238, .16);
-  box-shadow: inset 0 0 0 1px rgba(34, 211, 238, .35);
+  background: rgba(56, 198, 232, .16);
+  box-shadow: inset 0 0 0 1px rgba(56, 198, 232, .35);
 }
 
 .limit-ref { color: var(--limit-ref); }
@@ -3012,7 +3017,7 @@ kbd {
 }
 
 .plan-breakout { background: var(--bg-elev-4);        color: var(--text); }
-.plan-pullback { background: rgba(79,195,247,.16); color: var(--focus); }
+.plan-pullback { background: rgba(232, 234, 237,.16); color: var(--focus); }
 .plan-note     { font-size: 11px; color: var(--text-dim); }
 
 /* Kế hoạch R:R kém: làm mờ số liệu để mắt không bị hút vào một lệnh xấu */
