@@ -151,8 +151,8 @@ function render() {
       <td class="wl-col-status">${statusBadge(it.status)}
           <div class="wl-reason" title="${esc(it.reason)}">${esc(it.reason)}</div>${it.sharp_drops?.length
         ? `<span class="wl-drop" title="Giảm ≥ 15 điểm so với lần chấm trước">↓ ${it.sharp_drops.map(d => DIM_LABEL[d]).join(', ')}</span>` : ''}</td>
-      ${DIMS.map(d => `<td>${dimBar(it, d)}</td>`).join('')}
-      <td class="td-center">${bandCell(it.valuation)}</td>
+      ${DIMS.map(d => `<td class="wl-dim" data-label="${DIM_LABEL[d]}">${dimBar(it, d)}</td>`).join('')}
+      <td class="td-center wl-band">${bandCell(it.valuation)}</td>
     </tr>`).join('');
   tbody.querySelectorAll('tr[data-ticker]').forEach(tr => {
     const open = () => select(tr.dataset.ticker);

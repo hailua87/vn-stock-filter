@@ -38,49 +38,67 @@
      media="print" khien trinh duyet tai voi do uu tien thap, onload doi lai
      thanh "all". <noscript> lo cho truong hop tat JS. -->
 <link rel="stylesheet" media="print" onload="this.media='all'"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <noscript><link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
 </head>
-<body>
+<body data-view="scan">
 
-<a href="#signal-table" class="skip-link">Bo qua toi bang tin hieu</a>
+<a href="#signal-table" class="skip-link">Bỏ qua tới bảng tín hiệu</a>
 
+<!-- Bo cuc v3 (10/12/2026): bon muc dieu huong co dinh — Hom nay, Scan,
+     Watchlist, Ma. Tren desktop nam giua topbar; o <=768px `.main-nav` thanh
+     thanh co dinh o day man hinh (xem "BO CUC V3" cuoi styles.css).
+     Chien luoc KHONG con la muc dieu huong: chung la chip loc ben trong Scan
+     (`.strategy-tabs` ngay duoi). -->
 <header class="topbar">
   <div class="topbar-left">
-    <div class="brand">
-      <span class="brand-mark">●</span>
-      <span class="brand-name">VN-SCANNER</span>
-    </div>
+    <div class="brand"><span class="brand-name">VN-Scanner</span></div>
+  </div>
+
+  <nav class="main-nav" aria-label="Điều hướng chính">
+    <button class="nav-item" type="button" data-view="today">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>
+      <span>Hôm nay</span>
+    </button>
+    <button class="nav-item active" type="button" data-view="scan" aria-current="page">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+      <span>Scan</span>
+    </button>
+    <a class="nav-item" href="watchlist/index.html">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
+      <span>Watchlist</span>
+    </a>
+    <button class="nav-item" type="button" data-view="ma">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>
+      <span>Mã</span>
+    </button>
+  </nav>
+
+  <div class="topbar-right">
     <div class="status-live">
       <span class="live-dot" id="live-dot"></span>
       <span id="live-text">Đang tải…</span>
     </div>
-  </div>
-
-  <nav class="strategy-tabs">
-    <button class="strat-tab strat-tab-today" data-strategy="today" title="Tóm tắt phiên: thị trường, tín hiệu nổi bật, watchlist đổi trạng thái, tình trạng dữ liệu"><span aria-hidden="true">📅</span> Hôm nay</button>
-    <button class="strat-tab active" data-strategy="pre_breakout">Pre-Breakout</button>
-    <button class="strat-tab" data-strategy="golden_cross_long">GC dài hạn</button>
-    <button class="strat-tab" data-strategy="golden_cross_short">GC ngắn hạn</button>
-    <button class="strat-tab" data-strategy="ichimoku">Ichimoku</button>
-    <button class="strat-tab" data-strategy="ma7_25" title="MA7 × MA25 — 5 tín hiệu mua/bán, không chấm điểm">MA7×25</button>
-    <button class="strat-tab strat-tab-combined" data-strategy="combined" title="Lọc mã thỏa nhiều chiến lược cùng lúc"><span aria-hidden="true">⚡</span> Tổng hợp</button>
-    <button class="strat-tab strat-tab-analyzer" data-strategy="analyzer" title="Phân tích chi tiết 1 mã qua mọi chiến lược"><span aria-hidden="true">🔍</span> Phân tích mã</button>
-  </nav>
-
-  <div class="topbar-right">
-    <a href="valuation/index.html" class="text-btn" title="Định giá cổ phiếu"><span aria-hidden="true">💰</span> <span class="tb-chu">VALUATION</span></a>
-    <button class="icon-btn" id="help-btn" title="Hướng dẫn" aria-label="Mở hướng dẫn sử dụng">?</button>
     <span class="market-state">
       <span class="market-dot"></span>
-      <span id="market-text">NGOÀI GIỜ</span>
+      <span id="market-text">Ngoài giờ</span>
     </span>
+    <button class="icon-btn" id="help-btn" title="Hướng dẫn" aria-label="Mở hướng dẫn sử dụng">?</button>
   </div>
 </header>
 
+<nav class="strategy-tabs" aria-label="Chiến lược">
+  <button class="strat-tab active" data-strategy="pre_breakout">Pre-Breakout</button>
+  <button class="strat-tab" data-strategy="golden_cross_long">GC dài hạn</button>
+  <button class="strat-tab" data-strategy="golden_cross_short">GC ngắn hạn</button>
+  <button class="strat-tab" data-strategy="ichimoku">Ichimoku</button>
+  <button class="strat-tab" data-strategy="ma7_25" title="MA7 × MA25: 5 tín hiệu mua/bán, không chấm điểm">MA7×25</button>
+  <button class="strat-tab strat-tab-combined" data-strategy="combined" title="Lọc mã thỏa nhiều chiến lược cùng lúc">Kết hợp</button>
+</nav>
+
 <div id="demo-banner" class="demo-banner" style="display: none;">
-  ⚠ DỮ LIỆU DEMO — giao diện minh họa, chưa phải data thật.
+  Dữ liệu demo: giao diện minh họa, chưa phải dữ liệu thật.
   <a href="https://github.com/hailua87/vn-stock-filter">Chạy workflow để có data thật →</a>
 </div>
 
@@ -88,8 +106,8 @@
 <div id="market-context" class="market-context" style="display: none;"></div>
 
 <div class="mobile-bar">
-  <button id="mobile-filter-btn"><span aria-hidden="true">☰</span> Bộ lọc</button>
-  <button id="mobile-stats-btn">— tín hiệu</button>
+  <button id="mobile-filter-btn" type="button">Bộ lọc</button>
+  <span id="mobile-stats-btn" class="mobile-count" role="status" aria-live="polite">— tín hiệu</span>
 </div>
 
 <div class="mobile-backdrop" id="mobile-backdrop"></div>
@@ -98,7 +116,7 @@
 
   <aside class="col col-filters" id="col-filters">
     <div class="col-head">
-      <span class="col-title">BỘ LỌC</span>
+      <span class="col-title">Bộ lọc</span>
       <button class="collapse-btn" id="collapse-filters" type="button"
               title="Thu gọn bộ lọc" aria-label="Thu gọn cột bộ lọc"
               aria-expanded="true" aria-controls="col-filters">‹</button>
@@ -150,10 +168,10 @@
         <div class="chip-row chip-row-vertical" data-filter="ich_special">
           <button class="chip active" data-value="">Tất cả</button>
           <button class="chip" data-value="recent_cross" title="Tenkan vừa cắt lên Kijun trong 5 phiên — entry sớm">
-            ⭐ Vừa cắt TK
+            Vừa cắt TK
           </button>
           <button class="chip chip-turnaround" data-value="turnaround" title="TK cross ≤2 phiên + giá chuẩn bị break cloud + vol ≥1.5× — chất lượng cao">
-            🎯 Đảo chiều sớm
+            Đảo chiều sớm
           </button>
         </div>
         <div class="fg-hint" id="ich-filter-hint">Lọc tín hiệu Ichimoku theo loại</div>
@@ -227,7 +245,7 @@
           <span class="hs-item" id="stat-date">—</span>
         </span>
         <span class="event-warn" id="event-warn" style="display:none">
-          ⚑ <span id="event-count">0</span> mã có sự kiện
+          <span id="event-count">0</span> mã có sự kiện
         </span>
       </div>
       <div class="list-head-right">
@@ -248,25 +266,25 @@
         <thead>
           <tr>
             <th scope="col" class="th-idx prio-4">#</th>
-            <th scope="col" class="th-ticker">MÃ</th>
-            <th scope="col" class="th-exch prio-3">SÀN</th>
-            <th scope="col" class="num sortable" data-sort="close" title="Đơn vị: nghìn đồng — giống bảng điện">GIÁ <span class="th-unit">nghìn đ</span> <span class="sort-ind"></span></th>
+            <th scope="col" class="th-ticker">Mã</th>
+            <th scope="col" class="th-exch prio-3">Sàn</th>
+            <th scope="col" class="num sortable" data-sort="close" title="Đơn vị: nghìn đồng — giống bảng điện">Giá <span class="th-unit">nghìn đ</span> <span class="sort-ind"></span></th>
             <th scope="col" class="num sortable prio-1" data-sort="m_change_1d_pct"
                 title="Thay đổi so với phiên trước. Tím = trần, lam = sàn, vàng = tham chiếu">±1D <span class="sort-ind"></span></th>
             <th scope="col" class="num sortable prio-3" data-sort="m_change_5d_pct">±5D <span class="sort-ind"></span></th>
             <th scope="col" class="num sortable prio-2" data-sort="volume">KLGD <span class="sort-ind"></span></th>
             <th scope="col" class="num sortable prio-3" data-sort="_gtgd">GTGD <span class="sort-ind"></span></th>
-            <th scope="col" class="num sortable prio-3" data-sort="m_vol_ratio">VOL× <span class="sort-ind"></span></th>
-            <th scope="col" class="prio-4" title="Giá đóng cửa 20 phiên gần nhất">20 PHIÊN</th>
+            <th scope="col" class="num sortable prio-3" data-sort="m_vol_ratio">Vol× <span class="sort-ind"></span></th>
+            <th scope="col" class="prio-4" title="Giá đóng cửa 20 phiên gần nhất">20 phiên</th>
             <th scope="col" class="num sortable prio-2" data-sort="_streak"
-                title="Số phiên LIÊN TIẾP mã giữ tín hiệu, tính tới phiên mới nhất. Đếm trên các phiên có bản lưu, không phải lịch giao dịch.">GIỮ <span class="sort-ind"></span></th>
+                title="Số phiên LIÊN TIẾP mã giữ tín hiệu, tính tới phiên mới nhất. Đếm trên các phiên có bản lưu, không phải lịch giao dịch.">Giữ <span class="sort-ind"></span></th>
             <th scope="col" class="num sortable prio-3" data-sort="m_rsi14">RSI <span class="sort-ind"></span></th>
-            <th scope="col" class="num prio-4" title="Cắt lỗ — hỗ trợ Fibo gần nhất dưới giá. Mức gợi ý theo chiến lược, không phải lệnh">CẮT LỖ</th>
-            <th scope="col" class="num prio-4" title="Mục tiêu — kháng cự Fibo gần nhất trên giá. Mức gợi ý theo chiến lược, không phải lệnh">MỤC TIÊU</th>
+            <th scope="col" class="num prio-4" title="Cắt lỗ — hỗ trợ Fibo gần nhất dưới giá. Mức gợi ý theo chiến lược, không phải lệnh">Cắt lỗ</th>
+            <th scope="col" class="num prio-4" title="Mục tiêu — kháng cự Fibo gần nhất trên giá. Mức gợi ý theo chiến lược, không phải lệnh">Mục tiêu</th>
             <th scope="col" class="num sortable prio-4" data-sort="m_rr" title="Tỷ lệ lời : lỗ = (mục tiêu − giá) / (giá − cắt lỗ)">R:R <span class="sort-ind"></span></th>
-            <th scope="col" class="th-criteria prio-4" id="th-criteria-label">TIÊU CHÍ</th>
-            <th scope="col" class="num sortable" data-sort="total_score" id="th-score-label">ĐIỂM <span class="sort-ind"></span></th>
-            <th scope="col" class="th-rating" id="th-rating-label">HẠNG</th>
+            <th scope="col" class="th-criteria prio-4" id="th-criteria-label">Tiêu chí</th>
+            <th scope="col" class="num sortable" data-sort="total_score" id="th-score-label">Điểm <span class="sort-ind"></span></th>
+            <th scope="col" class="th-rating" id="th-rating-label">Hạng</th>
           </tr>
         </thead>
         <tbody id="signal-rows">
@@ -292,7 +310,8 @@
       </div>
       <div class="detail-body" id="detail-body"></div>
       <div class="detail-foot">
-        <a id="tv-link" class="btn-primary" target="_blank" rel="noopener">Mở TradingView →</a>
+        <button class="btn-primary" id="detail-analyze" type="button">Phân tích đầy đủ</button>
+        <a id="tv-link" class="btn-ghost detail-tv" target="_blank" rel="noopener">Mở TradingView</a>
       </div>
     </div>
   </aside>
@@ -320,7 +339,6 @@
       <div class="analyzer-suggestions" id="analyzer-suggestions"></div>
     </div>
     <div class="analyzer-empty" id="analyzer-empty">
-      <div class="analyzer-empty-icon">🔍</div>
       <div class="analyzer-empty-title">Phân tích đa chiều theo mã</div>
       <div class="analyzer-empty-desc">
         Nhập mã chứng khoán vào ô tìm kiếm phía trên (hoặc click 1 mã trong các tab chiến lược) để xem phân tích chi tiết qua TẤT CẢ 4 chiến lược + khuyến nghị tổng hợp.

@@ -214,7 +214,22 @@ hang chip tran ra ngoai khung. **Bang mau trong ban mau KHONG ap dung**: du an
 nay da chot nam mau trang thai gia theo quy uoc san Viet Nam va thu tu nap
 `tokens.css` truoc `styles.css`. Chi lay Y TUONG BO CUC.
 
-### M1 — thanh dieu huong duoi — VAN CON MO
+### M1 — thanh dieu huong duoi — DA LAM 10/12/2026 (bo cuc v3)
+
+> **DA LAM 10/12/2026.** Bon muc dieu huong co dinh (Hom nay, Scan,
+> Watchlist, Ma) — o <=768px la thanh co dinh o day man hinh, tren desktop
+> nam giua topbar. Chien luoc thanh chip loc trong Scan (`.strategy-tabs`
+> ra khoi topbar). Do o 402x714 sau khi lam: topbar 57px mot hang (truoc
+> 138px ba hang).
+>
+> Hai thay doi o bo do di kem:
+> - `probe.mjs` BO QUA phan tu bi `.main-nav` co dinh che: thanh day che
+>   noi dung dang cuon la dung thiet ke.
+> - `functional.mjs` them `mobile:noi-dung-cuoi-tren-thanh-day`: cuon het
+>   trang thi dong cuoi phai nam tron tren thanh day. Da pha (bo
+>   `padding-bottom` cua body) va no do. Luu y: trang cuon bang `<body>`,
+>   khong bang cua so — `window.scrollTo` khong lam gi.
+
 
 > **Dinh chinh ten goi 13/10/2026.** `accepted.json` tung dung chu "M1" cho mot
 > viec KHAC: bo bot phan tu khoi topbar de chua loi be rong tren desktop. Viec

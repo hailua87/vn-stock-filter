@@ -107,8 +107,8 @@ NHAT trang co the hien:
 
 | phan tu | dat thanh | vi sao |
 | --- | --- | --- |
-| `#market-text` | `ĐANG GIAO DỊCH` | 14 ky tu, khong phai `NGOÀI GIỜ` (9) |
-| `#live-text` | `GIỮA PHIÊN 01/01 00:00` | dai hon `EOD ...` |
+| `#market-text` | `Đang giao dịch` | 14 ky tu, khong phai `Ngoài giờ` (9) |
+| `#live-text` | `Giữa phiên 01/01 00:00` | cung do dai voi `Cuối phiên ...` |
 | `#clock` | `00:00:00 ICT` | font mono nen moi gio bang nhau |
 
 Dong bang vao chuoi NGAN la tu cho minh diem: bo cuc se xanh o day va vo dong

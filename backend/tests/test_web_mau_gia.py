@@ -53,6 +53,8 @@ SO_DANG_KY = {
     '.signal-table tbody td.up': 'ô ±1D/±5D trong bảng giá',
     '.signal-table tbody td.down': 'ô ±1D/±5D trong bảng giá',
     '.today-table td.up': 'ô biến động giá ở tab Hôm nay',
+    '.signal-table tbody td span.up': 'ô ±1D: renderChange1D gắn lớp lên span trong ô',
+    '.signal-table tbody td span.down': 'ô ±1D: renderChange1D gắn lớp lên span trong ô',
     '.today-table td.down': 'ô biến động giá ở tab Hôm nay',
 
     '.limit-up': 'giá trần — tím, một trong 5 trạng thái giá',
@@ -71,8 +73,6 @@ SO_DANG_KY = {
     '.entry-level-buy .entry-level-price': 'mức GIÁ vào',
     '.entry-level-stop': 'viền trái đánh dấu mức GIÁ cắt lỗ',
     '.entry-level-stop .entry-level-price': 'mức GIÁ cắt lỗ',
-    '.rec-level-entry': 'viền trái đánh dấu mức GIÁ vào (khối khuyến nghị)',
-    '.rec-level-stop': 'viền trái đánh dấu mức GIÁ cắt lỗ (khối khuyến nghị)',
 
     '.metric-val.up': 'trị số biến động giá',
     '.metric-val.down': 'trị số biến động giá',
@@ -259,10 +259,6 @@ def test_tokens_css_khong_dat_selector_nao_ngoai_root():
 # Đo 13/10/2026: trước khi dọn có 11 chỗ, sau khi dọn còn 5. Năm chỗ này không
 # nằm trong phạm vi lần dọn đó nên được ghi vào sổ thay vì sửa lặng lẽ.
 HEX_DA_CHAP_NHAN = {
-    '.strat-badge-pb': 'bảng màu badge chiến lược, song song với --cat-* nhưng chưa di cư',
-    '.strat-badge-gcl': 'cùng nhóm badge chiến lược',
-    '.strat-badge-gcs': 'cùng nhóm badge chiến lược',
-    '.strat-badge-ich': 'cùng nhóm badge chiến lược',
     '.skip-link': 'nền tối cho liên kết bỏ qua — cần tương phản tuyệt đối với --focus',
     # Ba mục dưới đây KHÔNG phải quyết định màu. `mask-image` chỉ dùng KÊNH
     # ALPHA của gradient — `#000` nghĩa là "giữ", `transparent` nghĩa là "mờ

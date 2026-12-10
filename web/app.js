@@ -53,7 +53,7 @@ const STRATEGIES = {
     criteria: [
       { key: 'ich_tk_bullish',        name: 'Tenkan > Kijun (TK bullish)',  cat: 'trend' },
       // Không cộng điểm (trùng với TK bullish) — giữ làm nhãn chất lượng ⭐
-      { key: 'ich_recent_tk_cross',   name: 'TK vừa cắt lên (≤5 phiên) ⭐', cat: 'squeeze', noScore: true },
+      { key: 'ich_recent_tk_cross',   name: 'TK vừa cắt lên (≤5 phiên)', cat: 'squeeze', noScore: true },
       { key: 'ich_price_above_cloud', name: 'Giá trên Cloud',               cat: 'trend' },
       { key: 'ich_cloud_bullish',     name: 'Cloud bullish (A > B)',        cat: 'trend' },
       { key: 'ich_chikou_free',       name: 'Chikou thoát kháng cự',        cat: 'flow' },
@@ -212,7 +212,13 @@ const state = {
 
 // ──────────── Init ────────────
 window.addEventListener('DOMContentLoaded', async () => {
+  // Doc dia chi TRUOC syncNav(): syncNav ghi lai hash theo muc dang mo, nen
+  // goi no truoc thi '#ma' bi xoa ngay khi trang vua nap va lien ket tu
+  // Watchlist mo nham vao Scan.
+  const tuHash = HASH_VIEW[location.hash];
   startClock();
+  bindMainNav();
+  if (!tuHash) syncNav(activeStrategy);
   bindStrategyTabs();
   bindFilters();
   bindSort();
@@ -241,6 +247,16 @@ window.addEventListener('DOMContentLoaded', async () => {
   // `await` chan duong nap bang — bang phai hien ngay, cot GIU dien sau.
   loadStreaks().then(() => { if (state.raw?.length) render(); });
 
+  // Lien ket tu trang khac (Watchlist, Dinh gia) mo thang muc Hom nay / Ma.
+  if (tuHash) {
+    await switchStrategy(tuHash);
+    // Nhanh nay khong di qua render() nen do tuoi du lieu tren topbar dung
+    // o "Dang tai…" mai. Goi thang: switchStrategy da nap du lieu cac chien
+    // luoc va ghi state.runMetadata.
+    updateDataFreshness();
+    return;
+  }
+
   const savedStrategy = prefGet('strategy');
   if (savedStrategy && savedStrategy !== 'analyzer'
       && savedStrategy !== activeStrategy && STRATEGIES[savedStrategy]) {
@@ -251,6 +267,67 @@ window.addEventListener('DOMContentLoaded', async () => {
     renderDateOptions();
   }
 });
+
+// ──────────── Dieu huong chinh: bon muc (bo cuc v3, 10/12/2026) ────────────
+//
+// Hom nay, Scan, Watchlist, Ma. Chien luoc khong con la muc dieu huong ma la
+// chip loc trong Scan (`.strategy-tabs`). Ben trong van dung MOT bien trang
+// thai `activeStrategy` va MOT ham `switchStrategy` — muc dieu huong chi la
+// cach nhin len bien do, khong phai trang thai thu hai.
+//   'today'    -> Hom nay
+//   'analyzer' -> Ma
+//   con lai    -> Scan (chien luoc dang chon)
+// Watchlist la trang rieng (`watchlist/index.html`), nen muc do la lien ket.
+const HASH_VIEW = { '#hom-nay': 'today', '#ma': 'analyzer' };
+
+function viewOf(strategy) {
+  if (strategy === 'today') return 'today';
+  if (strategy === 'analyzer') return 'ma';
+  return 'scan';
+}
+
+/** Chien luoc Scan gan nhat: khoa 'strategy' khong bao gio ghi today/analyzer. */
+function lastScanStrategy() {
+  const s = prefGet('strategy');
+  return s && STRATEGIES[s] && s !== 'analyzer' && s !== 'today' ? s : 'pre_breakout';
+}
+
+function syncNav(strategy) {
+  const view = viewOf(strategy);
+  // CSS doc `body[data-view]` de an chip chien luoc, boi canh thi truong va
+  // thanh Bo loc o Hom nay va Ma — o do khong co gi de loc.
+  document.body.dataset.view = view;
+  document.querySelectorAll('.main-nav [data-view]').forEach(b => {
+    const on = b.dataset.view === view;
+    b.classList.toggle('active', on);
+    if (on) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
+  // Dia chi phan anh muc dang mo, de tai lai trang hoac chia se lien ket van
+  // dung cho. replaceState chu khong pushState: nut Quay lai cua trinh duyet
+  // khong nen di qua tung lan doi muc.
+  const hash = view === 'today' ? '#hom-nay' : view === 'ma' ? '#ma' : '';
+  if (location.hash !== hash) {
+    history.replaceState(null, '', location.pathname + location.search + hash);
+  }
+}
+
+// Lien ket noi bo co hash (vd bam lai "#hom-nay" khi dang o trang nay) khong
+// nap lai trang nen DOMContentLoaded khong chay lai.
+window.addEventListener('hashchange', () => {
+  const dich = HASH_VIEW[location.hash];
+  if (dich && dich !== activeStrategy) switchStrategy(dich);
+});
+
+function bindMainNav() {
+  document.querySelectorAll('.main-nav button[data-view]').forEach(b => {
+    b.addEventListener('click', () => {
+      const v = b.dataset.view;
+      const dich = v === 'today' ? 'today' : v === 'ma' ? 'analyzer' : lastScanStrategy();
+      if (dich !== activeStrategy) switchStrategy(dich);
+    });
+  });
+}
 
 // ──────────── Mobile drawer handling ────────────
 function bindMobileDrawers() {
@@ -317,10 +394,10 @@ function startClock() {
     const stateEl = document.querySelector('.market-state');
     if (isOpen) {
       stateEl.classList.add('open');
-      document.getElementById('market-text').textContent = 'ĐANG GIAO DỊCH';
+      document.getElementById('market-text').textContent = 'Đang giao dịch';
     } else {
       stateEl.classList.remove('open');
-      document.getElementById('market-text').textContent = 'NGOÀI GIỜ';
+      document.getElementById('market-text').textContent = 'Ngoài giờ';
     }
   };
   tick();
@@ -367,7 +444,7 @@ function updateDataFreshness() {
   }
 
   const [y, mo, da] = ymd.split('-');
-  const label = runType === 'intraday' ? 'GIỮA PHIÊN' : 'EOD';
+  const label = runType === 'intraday' ? 'Giữa phiên' : 'Cuối phiên';
   text.textContent = `${label} ${da}/${mo} ${hhmm}`;
 
   // Tooltip phan biet intraday/eod — chuyen tu renderRunBadge (da go). Do la
@@ -488,6 +565,7 @@ function bindStrategyTabs() {
 async function switchStrategy(strategy) {
   if (!STRATEGIES[strategy]) return;
   activeStrategy = strategy;
+  syncNav(strategy);
   // KHONG ghi khi la tab phan tich: giu nguyen khoa cu.
   //
   // Nguoi ta ghe tab do de TRA MOT MA roi di. Lua chon tab that cua ho la cai
@@ -1262,6 +1340,10 @@ function bindCollapseFilters() {
 function render() {
   state.filtered = applyFilters();
   document.getElementById('result-count').textContent = state.filtered.length;
+  // Nut dem tren thanh mobile: truoc day khong doan nao cap nhat no, nen no
+  // luon hien "— tín hiệu" du bang co du lieu.
+  const mobStats = document.getElementById('mobile-stats-btn');
+  if (mobStats) mobStats.textContent = `${state.filtered.length} tín hiệu`;
   // `stat-total` da duoc go: no trung lap voi `result-count` ngay tren bang.
   document.getElementById('stat-total')?.replaceChildren(String(state.raw.length));
   document.getElementById('stat-aplus').textContent =
@@ -1317,21 +1399,21 @@ function render() {
   // Cot cuoi: "HANG" voi chien luoc cham diem, "TUOI" voi chien luoc theo tin
   // hieu. De nguyen nhan cu thi cot ghi "HANG" ma ben duoi la "2 phien".
   const ratingLabel = document.getElementById('th-rating-label');
-  if (ratingLabel) ratingLabel.textContent = currentConfig().signalBased ? 'TUỔI' : 'HẠNG';
+  if (ratingLabel) ratingLabel.textContent = currentConfig().signalBased ? 'Tuổi' : 'Hạng';
   if (criteriaLabel && scoreLabel) {
     if (activeStrategy === 'combined') {
       // Hide TIÊU CHÍ column in combined (badges live in MÃ cell)
       criteriaLabel.style.display = 'none';
-      scoreLabel.innerHTML = 'PASS <span class="sort-ind"></span>';
+      scoreLabel.innerHTML = 'Khớp <span class="sort-ind"></span>';
       scoreLabel.dataset.sort = '_passCount';
     } else if (currentConfig().signalBased) {
       criteriaLabel.style.display = 'none';
-      scoreLabel.innerHTML = 'TÍN HIỆU <span class="sort-ind"></span>';
+      scoreLabel.innerHTML = 'Tín hiệu <span class="sort-ind"></span>';
       scoreLabel.dataset.sort = 'signal';
     } else {
       criteriaLabel.style.display = '';
-      criteriaLabel.textContent = 'TIÊU CHÍ';
-      scoreLabel.innerHTML = 'ĐIỂM <span class="sort-ind"></span>';
+      criteriaLabel.textContent = 'Tiêu chí';
+      scoreLabel.innerHTML = 'Điểm <span class="sort-ind"></span>';
       scoreLabel.dataset.sort = 'total_score';
     }
   }
@@ -1489,7 +1571,7 @@ function renderChange1D(s) {
   const status = s.m_limit_status || 'normal';
   const locked = s.m_limit_locked;
   const sign = v > 0 ? '+' : '';
-  const text = `${sign}${Number(v).toFixed(2)}%`;
+  const text = `${sign}${Number(v).toFixed(2).replace('.', ',')}%`;
 
   const cls = {
     ceiling: 'limit-up',
@@ -1499,7 +1581,7 @@ function renderChange1D(s) {
 
   const mark = status === 'ceiling' ? '▲' : status === 'floor' ? '▼' : '';
   const lock = locked && (status === 'ceiling' || status === 'floor')
-    ? '<span class="limit-lock" title="Khoá cứng — cả phiên chỉ khớp một mức giá">🔒</span>'
+    ? '<span class="limit-lock" title="Khoá cứng — cả phiên chỉ khớp một mức giá">khoá</span>'
     : '';
   const title = s.m_tradable_warning ? ` title="${escapeAttr(s.m_tradable_warning)}"` : '';
 
@@ -1576,7 +1658,7 @@ function renderRR(s) {
     return `<span class="dim" title="${escapeAttr(why)}">—</span>`;
   }
   const cls = s.m_rr >= 2 ? 'rr-good' : (s.m_rr >= 1 ? 'rr-ok' : 'rr-low');
-  return `<span class="${cls}" title="(mục tiêu − giá) / (giá − cắt lỗ). Mức gợi ý theo chiến lược, không phải lệnh">${Number(s.m_rr).toFixed(2)}</span>`;
+  return `<span class="${cls}" title="(mục tiêu − giá) / (giá − cắt lỗ). Mức gợi ý theo chiến lược, không phải lệnh">${Number(s.m_rr).toFixed(2).replace('.', ',')}</span>`;
 }
 
 function renderRow(s, idx) {
@@ -1627,10 +1709,10 @@ function renderRow(s, idx) {
       <td class="prio-3"><span class="exchange-cell">${s.exchange}</span></td>
       <td class="num td-price">${fmtPrice(s.close)}</td>
       <td class="num prio-1">${renderChange1D(s)}</td>
-      <td class="num prio-3 ${changeClass}">${sign}${change.toFixed(2)}%</td>
+      <td class="num prio-3 ${changeClass}">${sign}${change.toFixed(2).replace('.', ',')}%</td>
       <td class="num prio-2">${fmtVolume(s.volume)}</td>
       <td class="num prio-3">${fmtValue(s.close, s.volume)}</td>
-      <td class="num prio-3">${(s.m_vol_ratio || 0).toFixed(2)}×</td>
+      <td class="num prio-3">${(s.m_vol_ratio || 0).toFixed(2).replace('.', ',')}×</td>
       <td class="prio-4">${sparkCell}</td>
       <td class="num prio-2">${renderStreak(s)}</td>
       <td class="num prio-3">${(s.m_rsi14 || 0).toFixed(0)}</td>
@@ -1661,10 +1743,10 @@ function renderRow(s, idx) {
       <td class="prio-3"><span class="exchange-cell">${s.exchange}</span></td>
       <td class="num td-price">${fmtPrice(s.close)}</td>
       <td class="num prio-1">${renderChange1D(s)}</td>
-      <td class="num prio-3 ${changeClass}">${sign}${change.toFixed(2)}%</td>
+      <td class="num prio-3 ${changeClass}">${sign}${change.toFixed(2).replace('.', ',')}%</td>
       <td class="num prio-2">${fmtVolume(s.volume)}</td>
       <td class="num prio-3">${fmtValue(s.close, s.volume)}</td>
-      <td class="num prio-3">${(s.m_vol_ratio || 0).toFixed(2)}×</td>
+      <td class="num prio-3">${(s.m_vol_ratio || 0).toFixed(2).replace('.', ',')}×</td>
       <td class="prio-4">${sparkCell}</td>
       <td class="num prio-2">${renderStreak(s)}</td>
       <td class="num prio-3">${(s.m_rsi14 || 0).toFixed(0)}</td>
@@ -1688,11 +1770,11 @@ function renderRow(s, idx) {
   }).join('');
 
   const tkCrossFlag = (activeStrategy === 'ichimoku' && s.ich_recent_tk_cross === 1)
-    ? `<span class="tk-cross-flag" title="Tenkan vừa cắt lên Kijun (${s.m_tk_cross_days_ago ?? '?'} phiên trước)">⭐</span>`
+    ? `<span class="tk-cross-flag" title="Tenkan vừa cắt lên Kijun (${s.m_tk_cross_days_ago ?? '?'} phiên trước)">TK</span>`
     : '';
 
   const turnaroundFlag = (activeStrategy === 'ichimoku' && s.m_is_turnaround === true)
-    ? `<span class="tk-turnaround-flag" title="${(s.m_turnaround_reasons||[]).join(' · ')}">🎯 TURN</span>`
+    ? `<span class="tk-turnaround-flag" title="${(s.m_turnaround_reasons||[]).join(' · ')}">Đảo chiều</span>`
     : '';
 
   return `<tr data-ticker="${s.ticker}" class="${selectedClass}">
@@ -1701,10 +1783,10 @@ function renderRow(s, idx) {
     <td class="prio-3"><span class="exchange-cell">${s.exchange}</span></td>
     <td class="num td-price">${fmtPrice(s.close)}</td>
     <td class="num prio-1">${renderChange1D(s)}</td>
-    <td class="num prio-3 ${changeClass}">${sign}${change.toFixed(2)}%</td>
+    <td class="num prio-3 ${changeClass}">${sign}${change.toFixed(2).replace('.', ',')}%</td>
     <td class="num prio-2">${fmtVolume(s.volume)}</td>
     <td class="num prio-3">${fmtValue(s.close, s.volume)}</td>
-    <td class="num prio-3">${(s.m_vol_ratio || 0).toFixed(2)}×</td>
+    <td class="num prio-3">${(s.m_vol_ratio || 0).toFixed(2).replace('.', ',')}×</td>
     <td class="prio-4">${sparkCell}</td>
     <td class="num prio-2">${renderStreak(s)}</td>
     <td class="num prio-3">${(s.m_rsi14 || 0).toFixed(0)}</td>
@@ -1723,8 +1805,8 @@ function renderFibCell(level, kind) {
   const sign = kind === 'support' ? '-' : '+';
   return `<span class="fib-cell fib-${kind} ${isGolden ? 'golden' : ''}" title="Fibo ${level.label} · ${level.price}">
     <span class="fib-price">${fmtPrice(level.price)}</span>
-    <span class="fib-label">${level.label}${isGolden ? ' ⭐' : ''}</span>
-    <span class="fib-dist">${sign}${level.distance_pct}%</span>
+    <span class="fib-label">${level.label}${isGolden ? ' (vàng)' : ''}</span>
+    <span class="fib-dist">${sign}${String(level.distance_pct).replace('.', ',')}%</span>
   </span>`;
 }
 
@@ -1763,7 +1845,7 @@ function openDetail(s) {
 
   const entryHint = computeEntryHint(s);
   const eventCallout = s.m_upcoming_event
-    ? `<div class="event-callout">⚑ Sự kiện sắp đến: <strong>${s.m_upcoming_event.type}</strong> · ngày ${s.m_upcoming_event.ex_date}${s.m_upcoming_event.ratio ? ' · tỷ lệ ' + s.m_upcoming_event.ratio : ''}. Giá có thể điều chỉnh.</div>`
+    ? `<div class="event-callout">Sự kiện sắp đến: <strong>${s.m_upcoming_event.type}</strong> · ngày ${s.m_upcoming_event.ex_date}${s.m_upcoming_event.ratio ? ' · tỷ lệ ' + s.m_upcoming_event.ratio : ''}. Giá có thể điều chỉnh.</div>`
     : '';
 
   // TK cross callout for Ichimoku
@@ -1775,7 +1857,7 @@ function openDetail(s) {
                   : daysAgo != null ? `${daysAgo} phiên trước` : 'gần đây';
     tkCrossCallout = `
       <div class="tk-cross-callout">
-        <div class="tk-cross-title">⭐ Tenkan vừa cắt lên Kijun</div>
+        <div class="tk-cross-title">Tenkan vừa cắt lên Kijun</div>
         <div class="tk-cross-detail">
           Tenkan-sen (xanh) đã cắt lên Kijun-sen (đỏ) <strong>${dayText}</strong> — đây là tín hiệu mạnh nhất của Ichimoku.
           Entry sớm trước khi xu hướng lớn xuất hiện.
@@ -1783,7 +1865,7 @@ function openDetail(s) {
         <div class="tk-cross-values">
           <span>Tenkan: <strong>${fmtPrice(s.m_tenkan)}</strong></span>
           <span>Kijun: <strong>${fmtPrice(s.m_kijun)}</strong></span>
-          <span>Chênh lệch: <strong>+${(((s.m_tenkan - s.m_kijun) / s.m_kijun) * 100).toFixed(2)}%</strong></span>
+          <span>Chênh lệch: <strong>+${(((s.m_tenkan - s.m_kijun) / s.m_kijun) * 100).toFixed(2).replace('.', ',')}%</strong></span>
         </div>
       </div>
     `;
@@ -1795,7 +1877,7 @@ function openDetail(s) {
     const reasons = s.m_turnaround_reasons || [];
     turnaroundCallout = `
       <div class="turnaround-callout">
-        <div class="turnaround-title">🎯 Tín hiệu đảo chiều sớm</div>
+        <div class="turnaround-title">Tín hiệu đảo chiều sớm</div>
         <div class="turnaround-detail">
           Đây là setup vàng của Ichimoku: TK cross + giá đang break cloud + volume xác nhận.
           Vùng entry sớm với R:R thường rất tốt vì stop loss gần (đáy gần nhất) và target xa (kháng cự cloud trên / Fibo).
@@ -1817,28 +1899,28 @@ function openDetail(s) {
       <div class="dt-section-title">Thông tin giá</div>
       <div class="metrics-grid">
         <div class="metric">
-          <div class="metric-lbl">GIÁ ĐÓNG</div>
+          <div class="metric-lbl">Giá đóng</div>
           <div class="metric-val">${fmtPrice(s.close)}</div>
         </div>
         <div class="metric">
-          <div class="metric-lbl">±5 PHIÊN</div>
-          <div class="metric-val ${(s.m_change_5d_pct || 0) > 0 ? 'up' : 'down'}">${(s.m_change_5d_pct || 0) > 0 ? '+' : ''}${(s.m_change_5d_pct || 0).toFixed(2)}%</div>
+          <div class="metric-lbl">±5 phiên</div>
+          <div class="metric-val ${(s.m_change_5d_pct || 0) > 0 ? 'up' : 'down'}">${(s.m_change_5d_pct || 0) > 0 ? '+' : ''}${(s.m_change_5d_pct || 0).toFixed(2).replace('.', ',')}%</div>
         </div>
         <div class="metric">
-          <div class="metric-lbl">KHỐI LƯỢNG</div>
+          <div class="metric-lbl">Khối lượng</div>
           <div class="metric-val">${fmtVolume(s.volume)}</div>
         </div>
         <div class="metric">
-          <div class="metric-lbl">GIÁ TRỊ GD</div>
+          <div class="metric-lbl">Giá trị GD</div>
           <div class="metric-val">${fmtValue(s.close, s.volume)}</div>
         </div>
         <div class="metric">
-          <div class="metric-lbl">VOL / MA20</div>
-          <div class="metric-val">${(s.m_vol_ratio || 0).toFixed(2)}×</div>
+          <div class="metric-lbl">Vol / MA20</div>
+          <div class="metric-val">${(s.m_vol_ratio || 0).toFixed(2).replace('.', ',')}×</div>
         </div>
         <div class="metric">
           <div class="metric-lbl">RSI (14)</div>
-          <div class="metric-val">${(s.m_rsi14 || 0).toFixed(1)}</div>
+          <div class="metric-val">${(s.m_rsi14 || 0).toFixed(1).replace('.', ',')}</div>
         </div>
       </div>
     </div>
@@ -1874,98 +1956,84 @@ function closeDetail() {
 
 function bindDetailClose() {
   document.getElementById('detail-close').addEventListener('click', closeDetail);
+  // Panel chi tiet tung la ngo cut: chi co loi ra TradingView. Nut nay dan
+  // sang man Phan tich ma cua chinh ma dang mo.
+  document.getElementById('detail-analyze')?.addEventListener('click', () => {
+    const ticker = state.selectedTicker;
+    if (!ticker) return;
+    closeDetail();
+    switchStrategy('analyzer').then(() => analyzeTicker(ticker));
+  });
 }
 
 // ──────────── Entry Hint ────────────
-function computeEntryHint(s) {
-  const supports = s.m_supports || [];
-  const resistances = s.m_resistances || [];
-  const rsi = s.m_rsi14 || 50;
+function computeEntryHint(s, tenChienLuoc) {
+  // MOT nguon ke hoach lenh. Ham nay tung tu tinh diem vao / cat lo / chot lai
+  // rieng (vao o ho tro Fibo, cat lo o ho tro ke tiep hoac -5%), nen CUNG mot
+  // ma hien hai bo so khac nhau: mot bo o cot CẮT LỖ / MỤC TIÊU / R:R cua bang,
+  // mot bo o panel nay. No cung phan "Có thể vào lệnh" ma khong xet boi canh
+  // thi truong.
+  //
+  // Nay panel chi doc cac muc backend da tinh (scanner/trade_levels.py):
+  //   moc = gia dong cua, cat lo = ho tro gan nhat duoi gia,
+  //   muc tieu = khang cu gan nhat tren gia, R:R = m_rr.
+  // Khong phan "nen vao" hay "khong nen vao": chi neu muc va boi canh.
   const close = s.close;
+  const stop = s.m_stop, target = s.m_target, rr = s.m_rr;
+  const co = v => v !== null && v !== undefined;
 
-  const goldenSupport = supports.find(x => x.is_golden);
-  const nearestSupport = supports[0];
-  const nearestResistance = resistances[0];
-
-  let title = 'Theo dõi';
-  let detail = '';
-  let entry = null, stop = null, target = null;
-  let color = 'var(--system)';
-  let borderColor = 'var(--system)';
-
-  if (s.rating === 'A+' && goldenSupport && goldenSupport.distance_pct < 4 && rsi < 65) {
-    title = 'Vùng vào lệnh đẹp';
-    detail = 'Tín hiệu mạnh + giá gần mức Golden Ratio 61.8% — vùng pullback lý tưởng để mua.';
-    entry = goldenSupport.price;
-    stop = supports.find(x => x.label === '78.6%')?.price || supports[supports.length - 1]?.price;
-    target = nearestResistance?.price;
-    color = 'var(--up)';
-    borderColor = 'var(--up)';
-  } else if ((s.rating === 'A+' || s.rating === 'A') && nearestSupport &&
-             nearestSupport.distance_pct < 3 && rsi >= 45 && rsi <= 65) {
-    title = 'Có thể vào lệnh';
-    detail = `Giá gần hỗ trợ ${nearestSupport.label} — entry hợp lý nếu volume xác nhận.`;
-    entry = nearestSupport.price;
-    stop = supports[1]?.price || (close * 0.95);
-    target = nearestResistance?.price;
-    color = 'var(--system-active)';
-    borderColor = 'var(--system-active)';
-  } else if (rsi > 70 || (nearestSupport && nearestSupport.distance_pct > 8)) {
-    title = 'Đã chạy — đợi pullback';
-    detail = rsi > 70
-      ? `RSI ${rsi.toFixed(0)} đã quá mua. Đợi RSI <65 hoặc pullback về hỗ trợ.`
-      : `Giá cách hỗ trợ ${nearestSupport.distance_pct.toFixed(1)}%. R:R kém, đợi pullback.`;
-    color = 'var(--down)';
-    borderColor = 'var(--down)';
-  } else if (s.rating === 'C' || s.total_score < currentMaxScore() * 0.5) {
-    title = 'Tín hiệu yếu — không đề xuất';
-    detail = 'Số tiêu chí đạt thấp. Không nên vào lệnh ở mức này.';
-    color = 'var(--text-mute)';
-    borderColor = 'var(--text-mute)';
-  } else {
-    title = 'Theo dõi';
-    detail = `RSI ${rsi.toFixed(0)} · ${s.rating}. Tín hiệu hợp lệ nhưng entry không lý tưởng.`;
-    color = 'var(--system-active)';
-    borderColor = 'var(--system-active)';
+  const notes = [];
+  const ctx = state.marketContext;
+  if (ctx && ctx.available && ctx.regime === 'risk_off') {
+    notes.push('Thị trường chung đang bất lợi.');
+  }
+  if (state.runMetadata?.runType === 'intraday') {
+    notes.push('Bản giữa phiên: khối lượng chưa đủ ngày.');
+  }
+  if (co(rr) && rr < 1) {
+    notes.push('R:R dưới 1: khoảng tới cắt lỗ lớn hơn khoảng tới mục tiêu.');
+  }
+  if (!co(rr)) {
+    notes.push(escapeAttr(s.m_levels_note || 'Chưa có dữ liệu mức giá.'));
   }
 
+  const pct = v => ((v - close) / close * 100).toFixed(1).replace('-', '−').replace('.', ',');
   let levelsHtml = '';
-  if (entry != null) {
-    const rrRatio = (target && stop) ? ((target - entry) / (entry - stop)).toFixed(1) : null;
+  if (close && (co(stop) || co(target))) {
     levelsHtml = `
       <div class="entry-levels">
-        <div class="entry-level entry-level-buy">
-          <div class="entry-level-label">VÀO LỆNH</div>
-          <div class="entry-level-price">${fmtPrice(entry)}</div>
+        <div class="entry-level entry-level-rr">
+          <div class="entry-level-label">Giá đóng cửa</div>
+          <div class="entry-level-price">${fmtPrice(close)}</div>
         </div>
-        ${stop ? `
+        ${co(stop) ? `
         <div class="entry-level entry-level-stop">
-          <div class="entry-level-label">CẮT LỖ</div>
+          <div class="entry-level-label">Cắt lỗ</div>
           <div class="entry-level-price">${fmtPrice(stop)}</div>
-          <div class="entry-level-sub">-${(((entry - stop) / entry) * 100).toFixed(1)}%</div>
+          <div class="entry-level-sub">${pct(stop)}%</div>
         </div>` : ''}
-        ${target ? `
+        ${co(target) ? `
         <div class="entry-level entry-level-target">
-          <div class="entry-level-label">CHỐT LÃI</div>
+          <div class="entry-level-label">Mục tiêu</div>
           <div class="entry-level-price">${fmtPrice(target)}</div>
-          <div class="entry-level-sub">+${(((target - entry) / entry) * 100).toFixed(1)}%</div>
+          <div class="entry-level-sub">+${pct(target)}%</div>
         </div>` : ''}
-        ${rrRatio ? `
+        ${co(rr) ? `
         <div class="entry-level entry-level-rr">
           <div class="entry-level-label">R:R</div>
-          <div class="entry-level-price">1:${rrRatio}</div>
+          <div class="entry-level-price">1:${Number(rr).toFixed(2).replace('.', ',')}</div>
         </div>` : ''}
       </div>
     `;
   }
 
   return `
-    <div class="entry-hint" style="border-left-color: ${borderColor};">
+    <div class="entry-hint">
       <div class="entry-hint-head">
-        <span class="entry-hint-signal" style="color: ${color};">${title}</span>
-        <span class="entry-hint-tag">GỢI Ý</span>
+        <span class="entry-hint-signal" style="color: var(--system-active);">Mức tham khảo theo ${tenChienLuoc ? escapeAttr(tenChienLuoc) : 'chiến lược'}</span>
+        <span class="entry-hint-tag">Không phải lệnh</span>
       </div>
-      <div class="entry-hint-detail">${detail}</div>
+      <div class="entry-hint-detail">${notes.join(' ') || 'Cùng các mức với cột Cắt lỗ, Mục tiêu và R:R trong bảng.'}</div>
       ${levelsHtml}
     </div>
   `;
@@ -1997,7 +2065,7 @@ function renderIchimokuSection(s) {
           <td class="ich-label">TK Cross</td>
           <td class="ich-val ${tkBullish ? 'up' : 'down'}">
             ${tkBullish ? '▲ Tenkan > Kijun' : '▼ Tenkan < Kijun'}
-            <span class="ich-sub">+${(((s.m_tenkan - s.m_kijun) / s.m_kijun) * 100).toFixed(2)}%</span>
+            <span class="ich-sub">+${(((s.m_tenkan - s.m_kijun) / s.m_kijun) * 100).toFixed(2).replace('.', ',')}%</span>
           </td>
         </tr>
         <tr class="ich-sep">
@@ -2012,7 +2080,7 @@ function renderIchimokuSection(s) {
           <td class="ich-label">Giá vs Cloud</td>
           <td class="ich-val ${priceAboveCloud ? 'up' : 'down'}">
             ${priceAboveCloud ? '▲ Trên Cloud' : '▼ Dưới Cloud'}
-            <span class="ich-sub">${(s.m_cloud_distance_pct || 0).toFixed(2)}%</span>
+            <span class="ich-sub">${(s.m_cloud_distance_pct || 0).toFixed(2).replace('.', ',')}%</span>
           </td>
         </tr>
         <tr>
@@ -2040,7 +2108,7 @@ function renderFiboSection(s) {
 
   const allLevels = [
     ...resistances.map(r => ({ ...r, kind: 'resistance' })),
-    { price: currentPrice, kind: 'current', label: 'GIÁ HIỆN TẠI' },
+    { price: currentPrice, kind: 'current', label: 'Giá hiện tại' },
     ...supports.map(s => ({ ...s, kind: 'support' })),
   ];
 
@@ -2070,7 +2138,7 @@ function renderFiboSection(s) {
               ${lv.is_golden ? '<span class="fibo-golden-tag">GOLDEN</span>' : ''}
             </span>
             <span class="fibo-price">${fmtPrice(lv.price)}</span>
-            <span class="fibo-dist">${sign}${lv.distance_pct}%</span>
+            <span class="fibo-dist">${sign}${String(lv.distance_pct).replace('.', ',')}%</span>
           </div>`;
         }).join('')}
       </div>
@@ -2104,16 +2172,16 @@ function fmtPrice(p) {
 }
 function fmtVolume(v) {
   if (!v) return '—';
-  if (v >= 1e6) return (v / 1e6).toFixed(2) + 'M';
-  if (v >= 1e3) return (v / 1e3).toFixed(1) + 'K';
+  if (v >= 1e6) return (v / 1e6).toFixed(2).replace('.', ',') + 'M';
+  if (v >= 1e3) return (v / 1e3).toFixed(1).replace('.', ',') + 'K';
   return v.toString();
 }
 function fmtValue(price, volume) {
   if (!price || !volume) return '—';
   const v = price * volume * 1000;  // VND × number of shares
-  if (v >= 1e12) return (v / 1e12).toFixed(2) + ' nghìn tỷ';
-  if (v >= 1e9)  return (v / 1e9).toFixed(2) + ' tỷ';
-  if (v >= 1e6)  return (v / 1e6).toFixed(1) + 'tr';
+  if (v >= 1e12) return (v / 1e12).toFixed(2).replace('.', ',') + ' nghìn tỷ';
+  if (v >= 1e9)  return (v / 1e9).toFixed(2).replace('.', ',') + ' tỷ';
+  if (v >= 1e6)  return (v / 1e6).toFixed(1).replace('.', ',') + 'tr';
   return v.toFixed(0);
 }
 function formatDateLong(d) {
@@ -2238,7 +2306,7 @@ function renderAnalyzerSuggestions(query) {
 
 // ── Recommendation engine ──
 function buildRecommendation(passCount, hasAplus, primarySignal) {
-  let cls, stars, title, desc, position;
+  let cls, title, desc;
   const rsi = primarySignal?.m_rsi14 || 50;
   const supports = primarySignal?.m_supports || [];
   const nearestSup = supports[0];
@@ -2263,91 +2331,55 @@ function buildRecommendation(passCount, hasAplus, primarySignal) {
   else if (rsi > 70) warnings.push(`RSI ${rsi.toFixed(0)} — gần quá mua, vào lệnh từ tốn`);
   if (rsi < 30) warnings.push(`RSI ${rsi.toFixed(0)} — quá bán, có thể có rebound nhưng risk cao`);
   if (nearestSup && nearestSup.distance_pct > 8) {
-    warnings.push(`Cách hỗ trợ gần nhất ${nearestSup.distance_pct.toFixed(1)}% — R:R kém, đợi pullback về hỗ trợ`);
+    warnings.push(`Cách hỗ trợ gần nhất ${nearestSup.distance_pct.toFixed(1).replace('.', ',')}% — R:R kém, đợi pullback về hỗ trợ`);
   }
   if (primarySignal?.m_upcoming_event) {
     const ev = primarySignal.m_upcoming_event;
     warnings.push(`Sự kiện sắp tới: ${ev.type} ${ev.ratio || ''} (ex-date ${ev.ex_date}) — giá có thể adjust`);
   }
 
-  // Decision matrix
-  if (passCount === 4 && hasAplus >= 2) {
+  // Muc do khop, KHONG phai khuyen nghi.
+  //
+  // Ban cu doi so chien luoc khop thanh "MUA MẠNH" / "MUA" kem ty trong %NAV.
+  // Hai ly do bo:
+  //   1. So theo doi ket qua (web/data/outcomes/latest.json) chua cho thay
+  //      chien luoc nao khac chon ngau nhien — khoang tin cay 95% deu chua 0.
+  //      Nhan "MUA MẠNH" noi nhieu hon muc du lieu cho phep.
+  //   2. Ty trong suy tu SO chien luoc khop, trong khi bon chien luoc cung nhom
+  //      xu huong, tuong quan cao. Ty trong dung nghia phai tinh tu khoang cach
+  //      cat lo, viec do chua lam nen khong hien so nao con hon hien so sai.
+  const stars = '';
+  const position = null;
+  title = passCount > 0 ? `Khớp ${passCount}/4 chiến lược` : 'Không có tín hiệu';
+  if (passCount === 4) {
     cls = 'rec-strong-buy';
-    stars = '⭐⭐⭐⭐';
-    title = 'MUA MẠNH';
-    // Diễn đạt trung thực: 4 chiến lược này KHÔNG độc lập. Cả bốn đều là bộ lọc
-    // xu hướng mua lên, dùng chung MA của cùng một chuỗi giá, nên tương quan rất
-    // cao. Gọi đó là "4 nguồn xác nhận độc lập" là sai về mặt thống kê và khiến
-    // người dùng tự tin quá mức.
-    desc = 'Mã pass cả 4 chiến lược với nhiều A+ — setup kỹ thuật rất đồng thuận. ' +
-           'Lưu ý: 4 chiến lược này cùng nhóm xu hướng nên tương quan cao, ' +
+    desc = 'Mã xuất hiện ở cả 4 chiến lược' + (hasAplus >= 2 ? ', nhiều hạng A+' : '') + '. ' +
+           'Bốn chiến lược này cùng nhóm xu hướng nên tương quan cao, ' +
            'không phải 4 nguồn xác nhận độc lập.';
-    position = '8-12% NAV';
-  } else if (passCount === 4) {
-    cls = 'rec-strong-buy';
-    stars = '⭐⭐⭐⭐';
-    title = 'MUA MẠNH';
-    desc = 'Mã pass cả 4 chiến lược — setup kỹ thuật đồng thuận cao. ' +
-           'Lưu ý: 4 chiến lược cùng nhóm xu hướng nên tương quan cao với nhau.';
-    position = '6-10% NAV';
-  } else if (passCount === 3 && hasAplus >= 1) {
-    cls = 'rec-buy';
-    stars = '⭐⭐⭐';
-    title = 'MUA';
-    desc = `Mã pass 3/4 chiến lược với ít nhất 1 A+. Tín hiệu mạnh, có thể tham gia với vị thế trung bình.`;
-    position = '5-8% NAV';
   } else if (passCount === 3) {
     cls = 'rec-buy';
-    stars = '⭐⭐⭐';
-    title = 'MUA';
-    desc = 'Mã pass 3/4 chiến lược. Tín hiệu khá tốt, đa số chiến lược xác nhận.';
-    position = '4-6% NAV';
+    desc = 'Mã xuất hiện ở 3/4 chiến lược' + (hasAplus >= 1 ? ', có ít nhất một hạng A+' : '') + '. ' +
+           'Các chiến lược cùng nhóm xu hướng nên tương quan cao với nhau.';
   } else if (passCount === 2) {
     cls = 'rec-watch';
-    stars = '⭐⭐';
-    title = 'THEO DÕI';
-    desc = 'Mã pass 2/4 chiến lược. Tín hiệu trung bình — nên theo dõi thêm, chờ confirm từ chiến lược khác hoặc đợi pullback.';
-    position = '3-5% NAV (nếu vào lệnh, ở mức thận trọng)';
+    desc = 'Mã xuất hiện ở 2/4 chiến lược.';
   } else if (passCount === 1) {
     cls = 'rec-weak';
-    stars = '⭐';
-    title = 'YẾU';
-    desc = 'Chỉ pass 1/4 chiến lược. Tín hiệu yếu, không khuyến nghị mở vị thế mới.';
-    position = 'Không khuyến nghị';
+    desc = 'Mã chỉ xuất hiện ở 1/4 chiến lược.';
   } else {
     cls = 'rec-avoid';
-    stars = '—';
-    title = 'KHÔNG CÓ TÍN HIỆU';
-    desc = 'Mã không xuất hiện trong bất kỳ chiến lược nào. Có thể đang trong giai đoạn không có cấu hình kỹ thuật rõ ràng, hoặc thanh khoản thấp.';
-    position = 'Tránh';
+    desc = 'Mã không xuất hiện trong chiến lược nào. Có thể chưa có cấu hình kỹ thuật rõ ràng, hoặc thanh khoản thấp.';
   }
+  desc += ' Đây là mức độ khớp tín hiệu, không phải khuyến nghị mua.';
 
-  // Apply warning modifiers
-  if (rsi > 75 && (passCount === 4 || passCount === 3)) {
-    desc += ' Tuy nhiên RSI rất cao — đợi pullback hoặc vào với size nhỏ hơn.';
-    position = scalePosition(position, 0.7);
-  }
-
-  // ── CỔNG BỐI CẢNH THỊ TRƯỜNG ──────────────────────────────────────────
-  // Phần lớn tín hiệu breakout thất bại khi VN-Index dưới MA50/MA200. Trước
-  // đây UI đưa ra cùng một tỷ trọng "8-12% NAV" bất kể thị trường đang uptrend
-  // hay downtrend — đó là thiếu sót lớn nhất về mặt quản trị rủi ro.
-  //
-  // Regime KHÔNG được cộng vào điểm (điểm đo chất lượng setup của từng mã);
-  // nó nhân vào TỶ TRỌNG, tức tách bạch "tín hiệu tốt đến đâu" khỏi "nên đặt
-  // bao nhiêu tiền".
+  // Boi canh thi truong: neu ra nhu mot canh bao, khong con nhan vao ty trong.
   const ctx = state.marketContext;
   if (ctx && ctx.available && ctx.position_size_multiplier < 1) {
-    position = scalePosition(position, ctx.position_size_multiplier);
-    const pct = Math.round(ctx.position_size_multiplier * 100);
     warnings.unshift(
-      `Bối cảnh thị trường ${ctx.regime === 'risk_off' ? 'BẤT LỢI' : 'trung tính'} — ` +
-      `đã giảm tỷ trọng đề xuất còn ~${pct}% mức thường. ${ctx.label}`
+      // Nhan da tu noi "Thi truong bat loi — ..."; ghep them tien to thi
+      // cum "thi truong bat loi" lap hai lan trong mot cau.
+      ctx.label
     );
-    if (ctx.regime === 'risk_off' && (passCount >= 3)) {
-      desc += ' Lưu ý: setup đẹp nhưng thị trường chung đang bất lợi — ' +
-              'phần lớn breakout thất bại trong giai đoạn này.';
-    }
   }
 
   // Độ rộng thị trường: chỉ số có thể được kéo bởi vài mã vốn hoá lớn trong
@@ -2360,96 +2392,6 @@ function buildRecommendation(passCount, hasAplus, primarySignal) {
   return { cls, stars, title, desc, position, warnings };
 }
 
-/**
- * Co giãn chuỗi tỷ trọng dạng "8-12% NAV" theo hệ số.
- * Tách riêng để logic co tỷ trọng chỉ tồn tại ở MỘT chỗ — trước đây nó nằm
- * inline trong nhánh RSI với công thức trừ cứng (−2/−3 điểm phần trăm).
- */
-function scalePosition(position, factor) {
-  if (!position || factor >= 1) return position;
-  return position.replace(/(\d+)-(\d+)%\s*NAV/, (_, a, b) => {
-    const lo = Math.max(1, Math.round(+a * factor));
-    const hi = Math.max(lo + 1, Math.round(+b * factor));
-    return `${lo}-${hi}% NAV`;
-  });
-}
-
-// Compute entry levels for analyzer (similar to existing detail panel)
-/**
- * Kế hoạch vào lệnh.
- *
- * LỖI ĐÃ SỬA — LỜI KHUYÊN TỰ MÂU THUẪN:
- *   Bản cũ luôn đặt entry tại Fibonacci golden support, tức THẤP HƠN giá hiện
- *   tại, trong khi Pre-Breakout lại đi tìm mã ĐANG cách đỉnh 20 phiên ≤ 3%.
- *   Người dùng làm theo sẽ hoặc không bao giờ khớp lệnh (giá chạy tiếp), hoặc
- *   nếu giá về tới đó thì setup breakout đã hỏng rồi.
- *   Stop lại lấy hỗ trợ SÂU NHẤT trong 3 mức — có khi −15% dưới entry, gấp đôi
- *   rủi ro mà người dùng nghĩ mình đang nhận.
- *
- * Cách làm mới — hai kịch bản, và nói thẳng đang dùng cái nào:
- *   BREAKOUT (giá sát đỉnh) : mua khi vượt đỉnh; stop = max(hỗ trợ gần, 2×ATR)
- *   PULLBACK (giá xa đỉnh)  : chờ về vùng hỗ trợ mới mua
- *
- * Stop luôn bị chặn ở mức lỗ tối đa, và kế hoạch bị TỪ CHỐI nếu R:R quá thấp —
- * thà không đưa lời khuyên còn hơn đưa lời khuyên xấu.
- */
-const MAX_STOP_PCT = 0.08;        // không bao giờ đề xuất cắt lỗ quá 8%
-const MIN_ACCEPTABLE_RR = 1.5;
-
-function computeAnalyzerLevels(s) {
-  if (!s) return null;
-  const supports = s.m_supports || [];
-  const resistances = s.m_resistances || [];
-  const price = s.close;
-  if (!price) return null;
-
-  const high20 = s.m_high20;
-  const atrPct = (s.m_atr_pct || 2.5) / 100;
-  const nearestSup = supports[0];
-  const nearestRes = resistances[0];
-
-  // Cách đỉnh 20 phiên bao nhiêu % — đây là thứ quyết định kịch bản
-  const distToHigh = high20 ? (high20 - price) / price * 100 : null;
-  const isBreakoutSetup = distToHigh !== null && distToHigh <= 3;
-
-  let entry, stop, mode, entryNote;
-
-  if (isBreakoutSetup) {
-    mode = 'breakout';
-    entry = high20 * 1.005;      // đệm 0,5% phòng phá vỡ giả
-    entryNote = `Mua khi vượt đỉnh 20 phiên (${fmtPrice(high20)})`;
-    const atrStop = entry * (1 - 2 * atrPct);
-    const supStop = nearestSup ? nearestSup.price : atrStop;
-    stop = Math.max(atrStop, supStop);   // lấy mức chặt hơn
-  } else {
-    mode = 'pullback';
-    const golden = supports.find(x => x.is_golden);
-    entry = golden ? golden.price : (nearestSup ? nearestSup.price : price * 0.97);
-    const away = (price - entry) / price * 100;
-    entryNote = `Chờ giá chỉnh về vùng hỗ trợ (còn ${away.toFixed(1)}% nữa)`;
-    const deeper = supports.find(x => x.price < entry * 0.99);
-    stop = deeper ? deeper.price : entry * (1 - 2 * atrPct);
-  }
-
-  // Chặn cứng mức lỗ tối đa — bản cũ có thể cho stop −15%
-  stop = Math.max(stop, entry * (1 - MAX_STOP_PCT));
-
-  const target = nearestRes && nearestRes.price > entry * 1.02
-    ? nearestRes.price
-    : entry * 1.08;
-
-  const riskPct = (entry - stop) / entry * 100;
-  const gainPct = (target - entry) / entry * 100;
-  const rr = riskPct > 0.1 ? gainPct / riskPct : 0;
-
-  return {
-    entry, stop, target, riskPct, gainPct, rr, mode, entryNote,
-    acceptable: rr >= MIN_ACCEPTABLE_RR,
-    rejectReason: rr < MIN_ACCEPTABLE_RR
-      ? `R:R chỉ ${rr.toFixed(1)} — dưới ngưỡng ${MIN_ACCEPTABLE_RR}, không đáng vào lệnh`
-      : null,
-  };
-}
 
 // ── Main analyzer entry point ──
 // ──────────── Luan diem ca nhan (§11.1, quyet dinh §14.1) ────────────
@@ -2501,7 +2443,7 @@ function renderThesisBox(ticker) {
   const d = thesisLoad(ticker) || {};
   const when = d.updated ? `Đã lưu ${escapeAttr(d.updated)}` : 'Chưa có ghi chú';
   return `<div class="thesis" id="thesis-box" data-ticker="${escapeAttr(ticker)}">
-    <div class="analyzer-section-title"><span class="section-icon">📝</span> Luận điểm và điều kiện bán</div>
+    <div class="analyzer-section-title">Luận điểm và điều kiện bán</div>
     <div class="thesis-grid">
       <label class="thesis-field">
         <span class="thesis-label">Vì sao mua ${escapeAttr(ticker)}</span>
@@ -2602,7 +2544,7 @@ function renderLongTerm(ticker, q, qMeta, val) {
     // Khong co diem 4 chieu nhung VAN co the co dinh gia: hai tep doc lap nhau,
     // giau khoi dinh gia chi vi thieu diem chat luong la bo mat du lieu da co.
     return `<div class="analyzer-longterm">
-      <div class="analyzer-section-title"><span class="section-icon">🏛️</span> Góc dài hạn</div>
+      <div class="analyzer-section-title">Góc dài hạn</div>
       <p class="muted">${escapeAttr(ticker)} không nằm trong universe chấm chất lượng
         (${qMeta?.universe_size || '100'} mã vốn hóa lớn nhất, chấm hằng tuần),
         nên chưa có điểm 4 chiều. Phần trên vẫn dùng được: đó là tín hiệu kỹ thuật của phiên.</p>
@@ -2637,7 +2579,7 @@ function renderLongTerm(ticker, q, qMeta, val) {
     .map(k => QV.MISSING_GOV_LABEL[k] || k).join(', ');
 
   return `<div class="analyzer-longterm">
-    <div class="analyzer-section-title"><span class="section-icon">🏛️</span> Góc dài hạn</div>
+    <div class="analyzer-section-title">Góc dài hạn</div>
     <div class="lt-head">
       ${QV.statusBadge(q.status)}
       <span class="lt-model">${escapeAttr(QV.MODEL_LABEL[q.model] || q.model || '—')}
@@ -3074,15 +3016,15 @@ function renderTodayMarket(mc) {
     ['VN-Index', num(mc.close)],
     ['MA50', num(mc.ma50)],
     ['20 phiên', mc.change_20d_pct == null ? '—'
-      : `${mc.change_20d_pct > 0 ? '+' : ''}${Number(mc.change_20d_pct).toFixed(1)}%`],
+      : `${mc.change_20d_pct > 0 ? '+' : ''}${Number(mc.change_20d_pct).toFixed(1).replace('.', ',')}%`],
     ['Mã trên MA50', b.pct_above_ma50 == null ? '—' : `${b.pct_above_ma50}%`],
-    ['Tỷ trọng gợi ý', mc.position_size_multiplier == null ? '—'
-      : `${Math.round(mc.position_size_multiplier * 100)}% mức thường`],
   ];
-  const icon = { risk_on: '🟢', neutral: '🟡', risk_off: '🔴' }[mc.regime] || '⚪';
-  return `<div class="today-stats">${cells.map(([k, v]) =>
-    `<div class="today-stat"><span class="today-stat-k">${k}</span><span class="today-stat-v">${escapeAttr(v)}</span></div>`).join('')}</div>
-    ${mc.label ? `<p class="today-regime">${icon} ${escapeAttr(mc.label)}</p>` : ''}`;
+  // Bo cuc v3: nhan boi canh dung TRUOC so lieu, bang chu (nhan da noi ro
+  // "Thi truong bat loi — ...") thay cho cham mau. O "Ty trong goi y" da bo
+  // cung ly do voi #113: he so nhan ty trong chua duoc so theo doi kiem.
+  return `${mc.label ? `<p class="today-regime">${escapeAttr(mc.label)}</p>` : ''}
+    <div class="today-stats">${cells.map(([k, v]) =>
+    `<div class="today-stat"><span class="today-stat-k">${k}</span><span class="today-stat-v">${escapeAttr(v)}</span></div>`).join('')}</div>`;
 }
 
 /** Top ma theo so chien luoc khop — dung dung thu tu cua man Scan (§7.4). */
@@ -3115,9 +3057,9 @@ function renderTodayTop(limit = 10) {
         <td><span class="ticker-cell">${escapeAttr(s.ticker)}</span></td>
         <td><span class="strat-tags">${tags}</span></td>
         <td class="td-num">${s.close == null ? '—' : Number(s.close).toFixed(2).replace('.', ',')}</td>
-        <td class="td-num ${cls}">${ch == null ? '—' : `${ch > 0 ? '+' : ''}${ch.toFixed(2)}%`}</td>
-        <td class="td-num">${s.m_vol_ratio == null ? '—' : `${s.m_vol_ratio.toFixed(2)}×`}</td>
-        <td class="td-num">${s.m_rr == null ? '—' : s.m_rr.toFixed(2)}</td>
+        <td class="td-num ${cls}">${ch == null ? '—' : `${ch > 0 ? '+' : ''}${ch.toFixed(2).replace('.', ',')}%`}</td>
+        <td class="td-num">${s.m_vol_ratio == null ? '—' : `${s.m_vol_ratio.toFixed(2).replace('.', ',')}×`}</td>
+        <td class="td-num">${s.m_rr == null ? '—' : s.m_rr.toFixed(2).replace('.', ',')}</td>
       </tr>`;
     }).join('')}</tbody></table></div>
     <p class="muted">Bấm một dòng để mở màn Chi tiết mã.</p>`;
@@ -3189,25 +3131,25 @@ async function renderToday() {
   const changes = qPrev ? qualityChanges(q, qPrev) : null;
 
   box.innerHTML = `
-    <h2 class="today-title">Hôm nay${state.currentDate ? ` · phiên ${escapeAttr(state.currentDate)}` : ''}</h2>
+    <h2 class="today-title">Hôm nay${state.currentDate ? `, phiên ${escapeAttr(state.currentDate.split('-').reverse().join('/'))}` : ''}</h2>
 
     <section class="today-block">
-      <div class="analyzer-section-title"><span class="section-icon">📊</span> Thị trường</div>
+      <div class="analyzer-section-title">Thị trường</div>
       ${renderTodayMarket(mc)}
     </section>
 
     <section class="today-block">
-      <div class="analyzer-section-title"><span class="section-icon">⚡</span> Tín hiệu nổi bật</div>
+      <div class="analyzer-section-title">Tín hiệu nổi bật</div>
       ${renderTodayTop()}
     </section>
 
     <section class="today-block">
-      <div class="analyzer-section-title"><span class="section-icon">🏛️</span> Watchlist đổi trạng thái</div>
+      <div class="analyzer-section-title">Watchlist đổi trạng thái</div>
       ${renderTodayChanges(changes)}
     </section>
 
     <section class="today-block">
-      <div class="analyzer-section-title"><span class="section-icon">🩺</span> Tình trạng dữ liệu</div>
+      <div class="analyzer-section-title">Tình trạng dữ liệu</div>
       ${renderTodayHealth(health)}
     </section>`;
 
@@ -3285,7 +3227,17 @@ function analyzeTicker(ticker) {
 
   // Build recommendation
   const rec = buildRecommendation(passCount, hasAplus, primarySignal);
-  const levels = computeAnalyzerLevels(primarySignal);
+  // MOT nguon ke hoach lenh (10/12/2026). Man nay tung tu tinh bo muc thu
+  // hai (computeAnalyzerLevels: kich ban breakout / cho chinh, chan lo 8%,
+  // loai R:R duoi 1,5) — cung ma IDC hien hai bo so khac nhau o panel chi
+  // tiet va o day. Nay dung dung ham hien thi cua panel, doc m_stop /
+  // m_target / m_rr do backend tinh (scanner/trade_levels.py).
+  // Lay tu chien luoc DAU TIEN co muc gia, theo thu tu `sources`: chien luoc
+  // khong cham diem (MA7x25) khong ghi muc nao.
+  const nguonMuc = STRATEGIES.analyzer.sources
+    .map(k => ({ k, s: perStrategy[k] }))
+    .find(x => x.s && (x.s.m_stop != null || x.s.m_target != null));
+  const levels = nguonMuc ? computeEntryHint(nguonMuc.s, STRATEGIES[nguonMuc.k]?.name) : '';
 
   content.innerHTML = renderAnalyzer(ticker, primarySignal, perStrategy, passCount, rec, levels);
   bindThesisBox(ticker);
@@ -3305,7 +3257,7 @@ async function fillDetailSections(ticker) {
     const box = document.getElementById('analyzer-chart');
     if (!box) return;
     const series = d?.series?.[ticker];
-    box.innerHTML = `<div class="analyzer-section-title"><span class="section-icon">🕯️</span> Nến ${d?.sessions || 60} phiên · MA · Khối lượng · MACD</div>`
+    box.innerHTML = `<div class="analyzer-section-title">Nến ${d?.sessions || 60} phiên · MA · Khối lượng · MACD</div>`
       + renderTechChart(series, ticker);
     bindTechChart(box, series, ticker);
   });
@@ -3353,12 +3305,12 @@ function renderAnalyzerNoSignal(ticker) {
     </div>
 
     <div class="analyzer-chart" id="analyzer-chart">
-      <div class="analyzer-section-title"><span class="section-icon">🕯️</span> Nến 60 phiên + MA20/MA50</div>
+      <div class="analyzer-section-title">Nến 60 phiên + MA20/MA50</div>
       <p class="muted">Đang tải nến…</p>
     </div>
 
     <div id="analyzer-longterm">
-      <div class="analyzer-section-title"><span class="section-icon">🏛️</span> Góc dài hạn</div>
+      <div class="analyzer-section-title">Góc dài hạn</div>
       <p class="muted">Đang tải điểm chất lượng và định giá…</p>
     </div>
 
@@ -3370,11 +3322,13 @@ function renderAnalyzerNoSignal(ticker) {
 }
 
 function renderAnalyzer(ticker, signal, perStrategy, passCount, rec, levels) {
-  const change = signal.m_change_5d_pct || 0;
+  // Canh gia la thay doi 1 PHIEN, giong cot ±1D cua bang. Ban cu lay
+  // m_change_5d_pct ma khong ghi nhan: IDC 10/12 hien "35,10 +0,86%" trong khi
+  // phien do giam 1,40% — nguoi doc hieu la tang trong ngay.
+  const change = signal.m_change_1d_pct ?? 0;
   const changeCls = change > 0 ? 'up' : change < 0 ? 'down' : '';
   const sign = change > 0 ? '+' : '';
 
-  const passClass = passCount === 4 ? 'full' : passCount === 3 ? 'high' : '';
 
   // Strategy breakdown cards
   const cards = STRATEGIES.analyzer.sources.map(key => {
@@ -3382,7 +3336,7 @@ function renderAnalyzer(ticker, signal, perStrategy, passCount, rec, levels) {
     const s = perStrategy[key];
     const passed = !!s;
     const cls = passed ? 'pass' : '';
-    const status = passed ? '✓ PASS' : '✗ KHÔNG ĐẠT';
+    const status = passed ? 'Đạt' : 'Không đạt';
     let body;
     if (passed) {
       // Show passed criteria
@@ -3408,60 +3362,20 @@ function renderAnalyzer(ticker, signal, perStrategy, passCount, rec, levels) {
     }
     return `<div class="strategy-card ${cls}">
       <div class="strategy-card-head">
-        <div class="strategy-card-name"><span>${info.icon}</span> ${info.name}</div>
+        <div class="strategy-card-name">${info.name}</div>
         <div class="strategy-card-status">${status}</div>
       </div>
       ${body}
     </div>`;
   }).join('');
 
-  // Entry levels
-  let levelsHtml = '';
-  if (levels && passCount >= 2) {
-    // Nói rõ đang dùng kịch bản nào — trước đây UI im lặng đưa ra một mức giá
-    // mà không cho biết đó là "mua ngay khi vượt đỉnh" hay "chờ chỉnh mới mua",
-    // hai việc hoàn toàn khác nhau.
-    const modeBadge = levels.mode === 'breakout'
-      ? '<span class="plan-mode plan-breakout">KỊCH BẢN BREAKOUT</span>'
-      : '<span class="plan-mode plan-pullback">KỊCH BẢN CHỜ CHỈNH</span>';
-
-    const rejectBanner = levels.acceptable ? '' :
-      `<div class="plan-reject">⚠ ${escapeAttr(levels.rejectReason)} —
-       thà bỏ lỡ còn hơn vào một lệnh có tỷ lệ lời/lỗ xấu.</div>`;
-
-    levelsHtml = `<div class="rec-plan${levels.acceptable ? '' : ' rec-plan-rejected'}">
-      <div class="plan-head">${modeBadge}<span class="plan-note">${levels.entryNote}</span></div>
-      ${rejectBanner}
-      <div class="rec-levels">
-      <div class="rec-level rec-level-entry">
-        <div class="rec-level-label">VÀO LỆNH</div>
-        <div class="rec-level-value">${levels.entry.toFixed(2).replace('.',',')}</div>
-        <div class="rec-level-sub">${fmtPriceUnit()}</div>
-      </div>
-      <div class="rec-level rec-level-stop">
-        <div class="rec-level-label">CẮT LỖ</div>
-        <div class="rec-level-value">${levels.stop.toFixed(2).replace('.',',')}</div>
-        <div class="rec-level-sub">−${levels.riskPct.toFixed(1)}%</div>
-      </div>
-      <div class="rec-level rec-level-target">
-        <div class="rec-level-label">CHỐT LÃI</div>
-        <div class="rec-level-value">${levels.target.toFixed(2).replace('.',',')}</div>
-        <div class="rec-level-sub">+${levels.gainPct.toFixed(1)}%</div>
-      </div>
-      <div class="rec-level rec-level-rr">
-        <div class="rec-level-label">R:R</div>
-        <div class="rec-level-value">1 : ${levels.rr.toFixed(1)}</div>
-        <div class="rec-level-sub">${levels.rr >= 2 ? 'Tốt' : levels.rr >= 1.5 ? 'Khá' : 'Không đạt'}</div>
-      </div>
-      </div>
-    </div>`;
-  }
+  const levelsHtml = levels || '';
 
   // Warnings
   let warningsHtml = '';
   if (rec.warnings.length) {
     warningsHtml = `<div class="warning-list">
-      <div class="analyzer-section-title"><span class="section-icon">⚠️</span> Cảnh báo</div>
+      <div class="analyzer-section-title">Cảnh báo</div>
       <ul>${rec.warnings.map(w => `<li>${w}</li>`).join('')}</ul>
     </div>`;
   }
@@ -3477,25 +3391,25 @@ function renderAnalyzer(ticker, signal, perStrategy, passCount, rec, levels) {
       return `<div class="fibo-row">
         <span class="fibo-pct">${s.label}${goldenTag}</span>
         <span class="fibo-price">${s.price.toFixed(2).replace('.',',')}</span>
-        <span class="fibo-dist down">${s.distance_pct > 0 ? '-' : ''}${Math.abs(s.distance_pct).toFixed(2)}%</span>
+        <span class="fibo-dist down">${s.distance_pct > 0 ? '-' : ''}${Math.abs(s.distance_pct).toFixed(2).replace('.', ',')}%</span>
       </div>`;
     }).join('');
     const resRows = resistances.map(r => `<div class="fibo-row">
       <span class="fibo-pct">${r.label}</span>
       <span class="fibo-price">${r.price.toFixed(2).replace('.',',')}</span>
-      <span class="fibo-dist up">+${r.distance_pct.toFixed(2)}%</span>
+      <span class="fibo-dist up">+${r.distance_pct.toFixed(2).replace('.', ',')}%</span>
     </div>`).join('');
 
     fiboHtml = `<div class="analyzer-fibo">
-      <div class="analyzer-section-title"><span class="section-icon">📈</span> Fibonacci Retracement</div>
+      <div class="analyzer-section-title">Fibonacci Retracement</div>
       <div class="fibo-swing-info">${fiboSwing.direction === 'up' ? '↑ Uptrend' : '↓ Downtrend'} · Swing ${fiboSwing.low.toFixed(2).replace('.',',')} → ${fiboSwing.high.toFixed(2).replace('.',',')}</div>
-      ${resRows ? `<div style="margin-top:8px"><strong style="color:var(--text-dim);font-size:11px">KHÁNG CỰ</strong>${resRows}</div>` : ''}
+      ${resRows ? `<div style="margin-top:8px"><strong style="color:var(--text-dim);font-size:11px">Kháng cự</strong>${resRows}</div>` : ''}
       <div class="fibo-row fibo-current" style="margin-top:6px;padding:8px;background:var(--bg-elev-2);border-radius:3px">
-        <span class="fibo-pct" style="color:var(--text)">GIÁ HIỆN TẠI</span>
+        <span class="fibo-pct" style="color:var(--text)">Giá hiện tại</span>
         <span class="fibo-price" style="color:var(--text);font-weight:700">${signal.close.toFixed(2).replace('.',',')}</span>
         <span></span>
       </div>
-      ${supRows ? `<div style="margin-top:6px"><strong style="color:var(--text-dim);font-size:11px">HỖ TRỢ</strong>${supRows}</div>` : ''}
+      ${supRows ? `<div style="margin-top:6px"><strong style="color:var(--text-dim);font-size:11px">Hỗ trợ</strong>${supRows}</div>` : ''}
     </div>`;
   }
 
@@ -3503,46 +3417,38 @@ function renderAnalyzer(ticker, signal, perStrategy, passCount, rec, levels) {
     <div class="analyzer-header">
       <div class="analyzer-h-left">
         <div class="analyzer-h-ticker">${ticker}</div>
-        <div class="analyzer-h-meta">${signal.exchange || ''} · Cập nhật ${state.currentDate || '—'}</div>
+        <div class="analyzer-h-meta">${signal.exchange || ''}, cập nhật ${state.currentDate ? state.currentDate.split('-').reverse().join('/') : '—'}</div>
       </div>
       <div>
         <span class="analyzer-h-price">${signal.close.toFixed(2).replace('.',',')}</span>
-        <span class="analyzer-h-change ${changeCls}">${sign}${change.toFixed(2)}%</span>
+        <span class="analyzer-h-change ${changeCls}">${sign}${change.toFixed(2).replace('.', ',')}%</span>
       </div>
     </div>
 
     <div class="analyzer-chart" id="analyzer-chart">
-      <div class="analyzer-section-title"><span class="section-icon">🕯️</span> Nến 60 phiên + MA20/MA50</div>
+      <div class="analyzer-section-title">Nến 60 phiên + MA20/MA50</div>
       <p class="muted">Đang tải nến…</p>
     </div>
 
     <div class="recommendation ${rec.cls}">
-      <div class="rec-stars">${rec.stars}</div>
       <div class="rec-body">
-        <div class="rec-title">
-          ${rec.title}
-          <span class="rec-pass-badge ${passClass}">Pass ${passCount}/4 chiến lược</span>
-        </div>
+        <div class="rec-title">${rec.title}</div>
         <div class="rec-desc">${rec.desc}</div>
-        <div class="rec-position">
-          <span class="rec-position-label">VỊ THẾ ĐỀ XUẤT:</span>
-          <span class="rec-position-pct">${rec.position}</span>
-        </div>
       </div>
       ${levelsHtml}
     </div>
 
-    ${levels && passCount >= 2 ? renderT2Note() : ''}
+    ${levels ? renderT2Note() : ''}
 
     ${warningsHtml}
 
-    <div class="analyzer-section-title"><span class="section-icon">🎯</span> Chi tiết từng chiến lược</div>
+    <div class="analyzer-section-title">Chi tiết từng chiến lược</div>
     <div class="strategy-cards">${cards}</div>
 
     ${fiboHtml}
 
     <div id="analyzer-longterm">
-      <div class="analyzer-section-title"><span class="section-icon">🏛️</span> Góc dài hạn</div>
+      <div class="analyzer-section-title">Góc dài hạn</div>
       <p class="muted">Đang tải điểm chất lượng và định giá…</p>
     </div>
 
@@ -3618,17 +3524,15 @@ function renderMarketContext(ctx, isIntraday) {
     risk_off: 'mc-off',
   }[ctx.regime] || 'mc-neutral';
 
-  const icon = { risk_on: '🟢', neutral: '🟡', risk_off: '🔴' }[ctx.regime] || '⚪';
-  const breadth = ctx.breadth && ctx.breadth.pct_above_ma50 != null
+    const breadth = ctx.breadth && ctx.breadth.pct_above_ma50 != null
     ? `${ctx.breadth.pct_above_ma50}% mã trên MA50`
     : 'độ rộng: —';
 
-  const sizing = ctx.position_size_multiplier < 1
-    ? `<span class="mc-warn">Gợi ý giảm tỷ trọng còn ~${Math.round(ctx.position_size_multiplier * 100)}% mức thường</span>`
-    : '';
+  // Bo goi y giam ty trong (bo cuc v3, cung ly do voi #113).
+  const sizing = '';
 
   const intradayTag = isIntraday
-    ? '<span class="mc-intraday">Bản giữa phiên — khối lượng chưa đủ ngày</span>'
+    ? '<span class="mc-intraday">Bản giữa phiên: khối lượng chưa đủ ngày</span>'
     : '';
 
   // Phan PHU goi trong `.mc-detail`. O <=768px no bi an va chi mo khi bam
@@ -3643,17 +3547,11 @@ function renderMarketContext(ctx, isIntraday) {
   // van la flex item truc tiep cua `.market-context`, y nhu truoc.
   el.className = `market-context ${cls}`;
   el.innerHTML = `
-    <span class="mc-icon">${icon}</span>
     <span class="mc-label">${ctx.label}</span>
     <button type="button" class="mc-more" aria-expanded="false"
             aria-controls="mc-detail">chi tiết</button>
     <span class="mc-detail" id="mc-detail">
-      <span class="mc-stats">
-        VN-Index ${Number(ctx.close).toLocaleString('vi-VN')}
-        · MA50 ${ctx.ma50 ? Number(ctx.ma50).toLocaleString('vi-VN') : '—'}
-        · 20 phiên ${ctx.change_20d_pct > 0 ? '+' : ''}${ctx.change_20d_pct}%
-        · ${breadth}
-      </span>
+      <span class="mc-stats">VN-Index ${Number(ctx.close).toLocaleString('vi-VN')}, MA50 ${ctx.ma50 ? Number(ctx.ma50).toLocaleString('vi-VN') : '—'}, 20 phiên ${ctx.change_20d_pct > 0 ? '+' : ''}${String(ctx.change_20d_pct).replace('.', ',')}%, ${breadth}</span>
       ${sizing}
       ${intradayTag}
     </span>
