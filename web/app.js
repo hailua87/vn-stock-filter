@@ -1967,7 +1967,7 @@ function bindDetailClose() {
 }
 
 // ──────────── Entry Hint ────────────
-function computeEntryHint(s) {
+function computeEntryHint(s, tenChienLuoc) {
   // MOT nguon ke hoach lenh. Ham nay tung tu tinh diem vao / cat lo / chot lai
   // rieng (vao o ho tro Fibo, cat lo o ho tro ke tiep hoac -5%), nen CUNG mot
   // ma hien hai bo so khac nhau: mot bo o cot CẮT LỖ / MỤC TIÊU / R:R cua bang,
@@ -2028,9 +2028,9 @@ function computeEntryHint(s) {
   }
 
   return `
-    <div class="entry-hint" style="border-left-color: var(--system);">
+    <div class="entry-hint">
       <div class="entry-hint-head">
-        <span class="entry-hint-signal" style="color: var(--system-active);">Mức tham khảo theo chiến lược</span>
+        <span class="entry-hint-signal" style="color: var(--system-active);">Mức tham khảo theo ${tenChienLuoc ? escapeAttr(tenChienLuoc) : 'chiến lược'}</span>
         <span class="entry-hint-tag">Không phải lệnh</span>
       </div>
       <div class="entry-hint-detail">${notes.join(' ') || 'Cùng các mức với cột Cắt lỗ, Mục tiêu và R:R trong bảng.'}</div>
@@ -2376,7 +2376,9 @@ function buildRecommendation(passCount, hasAplus, primarySignal) {
   const ctx = state.marketContext;
   if (ctx && ctx.available && ctx.position_size_multiplier < 1) {
     warnings.unshift(
-      `Bối cảnh thị trường ${ctx.regime === 'risk_off' ? 'bất lợi' : 'trung tính'}. ${ctx.label}`
+      // Nhan da tu noi "Thi truong bat loi — ..."; ghep them tien to thi
+      // cum "thi truong bat loi" lap hai lan trong mot cau.
+      ctx.label
     );
   }
 
@@ -2390,82 +2392,6 @@ function buildRecommendation(passCount, hasAplus, primarySignal) {
   return { cls, stars, title, desc, position, warnings };
 }
 
-// Compute entry levels for analyzer (similar to existing detail panel)
-/**
- * Kế hoạch vào lệnh.
- *
- * LỖI ĐÃ SỬA — LỜI KHUYÊN TỰ MÂU THUẪN:
- *   Bản cũ luôn đặt entry tại Fibonacci golden support, tức THẤP HƠN giá hiện
- *   tại, trong khi Pre-Breakout lại đi tìm mã ĐANG cách đỉnh 20 phiên ≤ 3%.
- *   Người dùng làm theo sẽ hoặc không bao giờ khớp lệnh (giá chạy tiếp), hoặc
- *   nếu giá về tới đó thì setup breakout đã hỏng rồi.
- *   Stop lại lấy hỗ trợ SÂU NHẤT trong 3 mức — có khi −15% dưới entry, gấp đôi
- *   rủi ro mà người dùng nghĩ mình đang nhận.
- *
- * Cách làm mới — hai kịch bản, và nói thẳng đang dùng cái nào:
- *   BREAKOUT (giá sát đỉnh) : mua khi vượt đỉnh; stop = max(hỗ trợ gần, 2×ATR)
- *   PULLBACK (giá xa đỉnh)  : chờ về vùng hỗ trợ mới mua
- *
- * Stop luôn bị chặn ở mức lỗ tối đa, và kế hoạch bị TỪ CHỐI nếu R:R quá thấp —
- * thà không đưa lời khuyên còn hơn đưa lời khuyên xấu.
- */
-const MAX_STOP_PCT = 0.08;        // không bao giờ đề xuất cắt lỗ quá 8%
-const MIN_ACCEPTABLE_RR = 1.5;
-
-function computeAnalyzerLevels(s) {
-  if (!s) return null;
-  const supports = s.m_supports || [];
-  const resistances = s.m_resistances || [];
-  const price = s.close;
-  if (!price) return null;
-
-  const high20 = s.m_high20;
-  const atrPct = (s.m_atr_pct || 2.5) / 100;
-  const nearestSup = supports[0];
-  const nearestRes = resistances[0];
-
-  // Cách đỉnh 20 phiên bao nhiêu % — đây là thứ quyết định kịch bản
-  const distToHigh = high20 ? (high20 - price) / price * 100 : null;
-  const isBreakoutSetup = distToHigh !== null && distToHigh <= 3;
-
-  let entry, stop, mode, entryNote;
-
-  if (isBreakoutSetup) {
-    mode = 'breakout';
-    entry = high20 * 1.005;      // đệm 0,5% phòng phá vỡ giả
-    entryNote = `Mua khi vượt đỉnh 20 phiên (${fmtPrice(high20)})`;
-    const atrStop = entry * (1 - 2 * atrPct);
-    const supStop = nearestSup ? nearestSup.price : atrStop;
-    stop = Math.max(atrStop, supStop);   // lấy mức chặt hơn
-  } else {
-    mode = 'pullback';
-    const golden = supports.find(x => x.is_golden);
-    entry = golden ? golden.price : (nearestSup ? nearestSup.price : price * 0.97);
-    const away = (price - entry) / price * 100;
-    entryNote = `Chờ giá chỉnh về vùng hỗ trợ (còn ${away.toFixed(1).replace('.', ',')}% nữa)`;
-    const deeper = supports.find(x => x.price < entry * 0.99);
-    stop = deeper ? deeper.price : entry * (1 - 2 * atrPct);
-  }
-
-  // Chặn cứng mức lỗ tối đa — bản cũ có thể cho stop −15%
-  stop = Math.max(stop, entry * (1 - MAX_STOP_PCT));
-
-  const target = nearestRes && nearestRes.price > entry * 1.02
-    ? nearestRes.price
-    : entry * 1.08;
-
-  const riskPct = (entry - stop) / entry * 100;
-  const gainPct = (target - entry) / entry * 100;
-  const rr = riskPct > 0.1 ? gainPct / riskPct : 0;
-
-  return {
-    entry, stop, target, riskPct, gainPct, rr, mode, entryNote,
-    acceptable: rr >= MIN_ACCEPTABLE_RR,
-    rejectReason: rr < MIN_ACCEPTABLE_RR
-      ? `R:R chỉ ${rr.toFixed(1)} — dưới ngưỡng ${MIN_ACCEPTABLE_RR}, không đáng vào lệnh`
-      : null,
-  };
-}
 
 // ── Main analyzer entry point ──
 // ──────────── Luan diem ca nhan (§11.1, quyet dinh §14.1) ────────────
@@ -3301,7 +3227,17 @@ function analyzeTicker(ticker) {
 
   // Build recommendation
   const rec = buildRecommendation(passCount, hasAplus, primarySignal);
-  const levels = computeAnalyzerLevels(primarySignal);
+  // MOT nguon ke hoach lenh (10/12/2026). Man nay tung tu tinh bo muc thu
+  // hai (computeAnalyzerLevels: kich ban breakout / cho chinh, chan lo 8%,
+  // loai R:R duoi 1,5) — cung ma IDC hien hai bo so khac nhau o panel chi
+  // tiet va o day. Nay dung dung ham hien thi cua panel, doc m_stop /
+  // m_target / m_rr do backend tinh (scanner/trade_levels.py).
+  // Lay tu chien luoc DAU TIEN co muc gia, theo thu tu `sources`: chien luoc
+  // khong cham diem (MA7x25) khong ghi muc nao.
+  const nguonMuc = STRATEGIES.analyzer.sources
+    .map(k => ({ k, s: perStrategy[k] }))
+    .find(x => x.s && (x.s.m_stop != null || x.s.m_target != null));
+  const levels = nguonMuc ? computeEntryHint(nguonMuc.s, STRATEGIES[nguonMuc.k]?.name) : '';
 
   content.innerHTML = renderAnalyzer(ticker, primarySignal, perStrategy, passCount, rec, levels);
   bindThesisBox(ticker);
@@ -3433,47 +3369,7 @@ function renderAnalyzer(ticker, signal, perStrategy, passCount, rec, levels) {
     </div>`;
   }).join('');
 
-  // Entry levels
-  let levelsHtml = '';
-  if (levels && passCount >= 2) {
-    // Nói rõ đang dùng kịch bản nào — trước đây UI im lặng đưa ra một mức giá
-    // mà không cho biết đó là "mua ngay khi vượt đỉnh" hay "chờ chỉnh mới mua",
-    // hai việc hoàn toàn khác nhau.
-    const modeBadge = levels.mode === 'breakout'
-      ? '<span class="plan-mode plan-breakout">Kịch bản breakout</span>'
-      : '<span class="plan-mode plan-pullback">Kịch bản chờ chỉnh</span>';
-
-    const rejectBanner = levels.acceptable ? '' :
-      `<div class="plan-reject">⚠ ${escapeAttr(levels.rejectReason)} —
-       thà bỏ lỡ còn hơn vào một lệnh có tỷ lệ lời/lỗ xấu.</div>`;
-
-    levelsHtml = `<div class="rec-plan${levels.acceptable ? '' : ' rec-plan-rejected'}">
-      <div class="plan-head">${modeBadge}<span class="plan-note">${levels.entryNote}</span></div>
-      ${rejectBanner}
-      <div class="rec-levels">
-      <div class="rec-level rec-level-entry">
-        <div class="rec-level-label">Vào lệnh</div>
-        <div class="rec-level-value">${levels.entry.toFixed(2).replace('.',',')}</div>
-        <div class="rec-level-sub">${fmtPriceUnit()}</div>
-      </div>
-      <div class="rec-level rec-level-stop">
-        <div class="rec-level-label">Cắt lỗ</div>
-        <div class="rec-level-value">${levels.stop.toFixed(2).replace('.',',')}</div>
-        <div class="rec-level-sub">−${levels.riskPct.toFixed(1).replace('.', ',')}%</div>
-      </div>
-      <div class="rec-level rec-level-target">
-        <div class="rec-level-label">Chốt lãi</div>
-        <div class="rec-level-value">${levels.target.toFixed(2).replace('.',',')}</div>
-        <div class="rec-level-sub">+${levels.gainPct.toFixed(1).replace('.', ',')}%</div>
-      </div>
-      <div class="rec-level rec-level-rr">
-        <div class="rec-level-label">R:R</div>
-        <div class="rec-level-value">1 : ${levels.rr.toFixed(1).replace('.', ',')}</div>
-        <div class="rec-level-sub">${levels.rr >= 2 ? 'Tốt' : levels.rr >= 1.5 ? 'Khá' : 'Không đạt'}</div>
-      </div>
-      </div>
-    </div>`;
-  }
+  const levelsHtml = levels || '';
 
   // Warnings
   let warningsHtml = '';
@@ -3542,7 +3438,7 @@ function renderAnalyzer(ticker, signal, perStrategy, passCount, rec, levels) {
       ${levelsHtml}
     </div>
 
-    ${levels && passCount >= 2 ? renderT2Note() : ''}
+    ${levels ? renderT2Note() : ''}
 
     ${warningsHtml}
 
