@@ -259,10 +259,6 @@ def test_tokens_css_khong_dat_selector_nao_ngoai_root():
 # Đo 13/10/2026: trước khi dọn có 11 chỗ, sau khi dọn còn 5. Năm chỗ này không
 # nằm trong phạm vi lần dọn đó nên được ghi vào sổ thay vì sửa lặng lẽ.
 HEX_DA_CHAP_NHAN = {
-    '.strat-badge-pb': 'bảng màu badge chiến lược, song song với --cat-* nhưng chưa di cư',
-    '.strat-badge-gcl': 'cùng nhóm badge chiến lược',
-    '.strat-badge-gcs': 'cùng nhóm badge chiến lược',
-    '.strat-badge-ich': 'cùng nhóm badge chiến lược',
     '.skip-link': 'nền tối cho liên kết bỏ qua — cần tương phản tuyệt đối với --focus',
     # Ba mục dưới đây KHÔNG phải quyết định màu. `mask-image` chỉ dùng KÊNH
     # ALPHA của gradient — `#000` nghĩa là "giữ", `transparent` nghĩa là "mờ
