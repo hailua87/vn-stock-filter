@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T07:57:23.464868",
+  "generated_at": "2026-12-16T16:10:07.705241",
   "strategy": "golden_cross_long",
   "total": 1,
   "metadata": {
@@ -34,22 +34,22 @@
       "label": "Thị trường bất lợi — phần lớn tín hiệu breakout thất bại trong giai đoạn này",
       "position_size_multiplier": 0.3,
       "breadth": {
-        "pct_above_ma50": 25.6,
+        "pct_above_ma50": 26.0,
         "sample_size": 500
       }
     },
     "session_date": "2026-12-16",
-    "written_at_ict": "2026-12-16 14:57:17+0700",
-    "run_type": "intraday",
-    "session_complete": 0.784,
-    "archive_written": false,
+    "written_at_ict": "2026-12-16 23:10:01+0700",
+    "run_type": "eod",
+    "session_complete": 0.867,
+    "archive_written": true,
     "archive_forced": false,
-    "archive_gate": "gate_time: fail (phiên hôm nay, 14:57 ICT < 15:15 — khối lượng chưa chốt) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)",
+    "archive_gate": "gate_time: pass (phiên hôm nay, 23:10 ICT >= 15:15 — khối lượng đã chốt) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)",
     "archive_gates": [
       {
         "name": "gate_time",
-        "passed": false,
-        "detail": "phiên hôm nay, 14:57 ICT < 15:15 — khối lượng chưa chốt"
+        "passed": true,
+        "detail": "phiên hôm nay, 23:10 ICT >= 15:15 — khối lượng đã chốt"
       },
       {
         "name": "gate_coverage",
@@ -57,15 +57,13 @@
         "detail": "100% >= 80%, vòng fetch chạy trọn"
       }
     ],
-    "archive_gates_failed": [
-      "gate_time"
-    ],
+    "archive_gates_failed": [],
     "fetch_truncated": false,
     "fetch_stop_reason": null,
     "fetch_coverage": 1.0,
-    "fetch_elapsed_s": 998.3,
-    "intraday": true,
-    "run_time_ict": "15:02",
+    "fetch_elapsed_s": 998.5,
+    "intraday": false,
+    "run_time_ict": "23:13",
     "run_date_ict": "2026-12-16"
   },
   "signals": [
@@ -74,7 +72,7 @@
       "exchange": "HOSE",
       "date": "2026-12-16T00:00:00",
       "close": 54.2,
-      "volume": 622000,
+      "volume": 643900,
       "preset": "long",
       "total_score": 4,
       "rating": "A",
@@ -93,7 +91,7 @@
       "m_slow_ma": 48.92,
       "m_slow_spread_pct": 0.41,
       "m_change_5d_pct": 2.07,
-      "m_vol_ratio": 0.94,
+      "m_vol_ratio": 0.97,
       "m_rsi14": 80.6,
       "m_atr_pct": 1.81,
       "m_suspicious_data": false,
@@ -152,7 +150,7 @@
       "m_rr": 0.23,
       "m_levels_note": null,
       "m_suppress_signal": false,
-      "m_avg_value20": 34022768500.0,
+      "m_avg_value20": 34082117500.0,
       "m_spark20": [
         48.05,
         48.05,
