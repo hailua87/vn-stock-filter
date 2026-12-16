@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T01:07:10",
+  "generated_at": "2026-12-16T08:02:52",
   "sources": {
     "daily_scan": {
       "label": "Scan hằng ngày",
-      "session_date": "2026-12-15",
+      "session_date": "2026-12-16",
       "run_type": "intraday",
       "run_date_ict": "2026-12-16",
-      "run_time_ict": "08:02",
+      "run_time_ict": "14:57",
       "universe": 500,
       "universe_after_base": 104,
       "dropped_low_liquidity": 396,
@@ -18,10 +18,10 @@
         "failed": 0,
         "stop_reason": null
       },
-      "stale_ratio": 0.176,
-      "session_completeness": 0.884,
-      "archive_written": true,
-      "archive_reason": "gate_time: pass (phiên 2026-12-15 đã đóng dứt khoát (hôm nay 2026-12-16)) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)"
+      "stale_ratio": 0.172,
+      "session_completeness": 0.784,
+      "archive_written": false,
+      "archive_reason": "gate_time: fail (phiên hôm nay, 14:57 ICT < 15:15 — khối lượng chưa chốt) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)"
     },
     "valuation": {
       "label": "Định giá",
@@ -54,5 +54,11 @@
       }
     }
   },
-  "issues": []
+  "issues": [
+    {
+      "code": "archive_skipped",
+      "severity": "info",
+      "message": "Chưa ghi bản lưu phiên: gate_time: fail (phiên hôm nay, 14:57 ICT < 15:15 — khối lượng chưa chốt) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)."
+    }
+  ]
 }
