@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T16:10:07.914835",
+  "generated_at": "2026-12-16T23:03:00.593583",
   "strategy": "golden_cross_short",
   "total": 12,
   "metadata": {
@@ -11,7 +11,7 @@
     ],
     "base_conditions": {
       "min_avg_value_20d": 10000000000.0,
-      "dropped_low_liquidity": 396,
+      "dropped_low_liquidity": 395,
       "universe_after": 104,
       "exchanges": [
         "HOSE",
@@ -19,7 +19,7 @@
         "UPCOM"
       ]
     },
-    "total_scanned": 500,
+    "total_scanned": 499,
     "market_context": {
       "available": true,
       "close": 1657.6,
@@ -34,22 +34,22 @@
       "label": "Thị trường bất lợi — phần lớn tín hiệu breakout thất bại trong giai đoạn này",
       "position_size_multiplier": 0.3,
       "breadth": {
-        "pct_above_ma50": 26.0,
-        "sample_size": 500
+        "pct_above_ma50": 25.9,
+        "sample_size": 499
       }
     },
     "session_date": "2026-12-16",
-    "written_at_ict": "2026-12-16 23:10:01+0700",
+    "written_at_ict": "2026-12-17 06:02:58+0700",
     "run_type": "eod",
     "session_complete": 0.867,
     "archive_written": true,
     "archive_forced": false,
-    "archive_gate": "gate_time: pass (phiên hôm nay, 23:10 ICT >= 15:15 — khối lượng đã chốt) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)",
+    "archive_gate": "gate_time: pass (phiên 2026-12-16 đã đóng dứt khoát (hôm nay 2026-12-17)) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)",
     "archive_gates": [
       {
         "name": "gate_time",
         "passed": true,
-        "detail": "phiên hôm nay, 23:10 ICT >= 15:15 — khối lượng đã chốt"
+        "detail": "phiên 2026-12-16 đã đóng dứt khoát (hôm nay 2026-12-17)"
       },
       {
         "name": "gate_coverage",
@@ -60,11 +60,11 @@
     "archive_gates_failed": [],
     "fetch_truncated": false,
     "fetch_stop_reason": null,
-    "fetch_coverage": 1.0,
-    "fetch_elapsed_s": 998.5,
+    "fetch_coverage": 0.998,
+    "fetch_elapsed_s": 170.7,
     "intraday": false,
-    "run_time_ict": "23:13",
-    "run_date_ict": "2026-12-16"
+    "run_time_ict": "06:07",
+    "run_date_ict": "2026-12-17"
   },
   "signals": [
     {
@@ -185,7 +185,7 @@
       "m_tradable_warning": "Sát giá trần — thanh khoản bên bán mỏng, khó khớp đủ khối lượng",
       "m_preset_name": "MA10×MA20",
       "m_cross_days_ago": 2,
-      "m_fast_ma": 48.96,
+      "m_fast_ma": 48.97,
       "m_slow_ma": 48.48,
       "m_slow_spread_pct": 1.0,
       "m_change_5d_pct": 10.0,
@@ -768,7 +768,7 @@
       "m_tradable_warning": null,
       "m_preset_name": "MA10×MA20",
       "m_cross_days_ago": 4,
-      "m_fast_ma": 47.49,
+      "m_fast_ma": 47.5,
       "m_slow_ma": 46.27,
       "m_slow_spread_pct": 2.65,
       "m_change_5d_pct": 0.74,
@@ -1046,7 +1046,7 @@
         "range": 3.1
       },
       "m_rs_score": 2.27,
-      "m_rs_rank": 65,
+      "m_rs_rank": 66,
       "m_rs_63d": 11.55,
       "m_stop": 15.7,
       "m_target": 16.52,
