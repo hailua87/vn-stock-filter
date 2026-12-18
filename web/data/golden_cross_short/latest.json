@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T11:21:39.630204",
+  "generated_at": "2026-12-18T20:30:19.341595",
   "strategy": "golden_cross_short",
   "total": 4,
   "metadata": {
@@ -11,7 +11,7 @@
     ],
     "base_conditions": {
       "min_avg_value_20d": 10000000000.0,
-      "dropped_low_liquidity": 394,
+      "dropped_low_liquidity": 380,
       "universe_after": 106,
       "exchanges": [
         "HOSE",
@@ -19,7 +19,7 @@
         "UPCOM"
       ]
     },
-    "total_scanned": 500,
+    "total_scanned": 486,
     "market_context": {
       "available": true,
       "close": 1643.33,
@@ -34,37 +34,37 @@
       "label": "Thị trường bất lợi — phần lớn tín hiệu breakout thất bại trong giai đoạn này",
       "position_size_multiplier": 0.3,
       "breadth": {
-        "pct_above_ma50": 24.6,
-        "sample_size": 500
+        "pct_above_ma50": 25.1,
+        "sample_size": 486
       }
     },
     "session_date": "2026-12-18",
-    "written_at_ict": "2026-12-18 18:21:25+0700",
+    "written_at_ict": "2026-12-19 03:30:15+0700",
     "run_type": "eod",
     "session_complete": 1.098,
     "archive_written": true,
     "archive_forced": false,
-    "archive_gate": "gate_time: pass (phiên hôm nay, 18:21 ICT >= 15:15 — khối lượng đã chốt) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)",
+    "archive_gate": "gate_time: pass (phiên 2026-12-18 đã đóng dứt khoát (hôm nay 2026-12-19)) | gate_coverage: pass (97% >= 80%, vòng fetch chạy trọn)",
     "archive_gates": [
       {
         "name": "gate_time",
         "passed": true,
-        "detail": "phiên hôm nay, 18:21 ICT >= 15:15 — khối lượng đã chốt"
+        "detail": "phiên 2026-12-18 đã đóng dứt khoát (hôm nay 2026-12-19)"
       },
       {
         "name": "gate_coverage",
         "passed": true,
-        "detail": "100% >= 80%, vòng fetch chạy trọn"
+        "detail": "97% >= 80%, vòng fetch chạy trọn"
       }
     ],
     "archive_gates_failed": [],
     "fetch_truncated": false,
     "fetch_stop_reason": null,
-    "fetch_coverage": 1.0,
-    "fetch_elapsed_s": 998.4,
+    "fetch_coverage": 0.972,
+    "fetch_elapsed_s": 148.7,
     "intraday": false,
-    "run_time_ict": "18:28",
-    "run_date_ict": "2026-12-18"
+    "run_time_ict": "03:36",
+    "run_date_ict": "2026-12-19"
   },
   "signals": [
     {
@@ -159,7 +159,7 @@
         "range": 4.8
       },
       "m_rs_score": -3.03,
-      "m_rs_rank": 42,
+      "m_rs_rank": 41,
       "m_rs_63d": -1.07,
       "m_stop": 15.83,
       "m_target": 17.1,
@@ -211,7 +211,7 @@
       "m_preset_name": "MA10×MA20",
       "m_cross_days_ago": 4,
       "m_fast_ma": 50.05,
-      "m_slow_ma": 49.0,
+      "m_slow_ma": 48.99,
       "m_slow_spread_pct": 2.14,
       "m_change_5d_pct": 3.59,
       "m_vol_ratio": 2.21,
@@ -389,7 +389,7 @@
         "range": 23.7
       },
       "m_rs_score": -32.43,
-      "m_rs_rank": 4,
+      "m_rs_rank": 2,
       "m_rs_63d": -52.56,
       "m_stop": 10.7,
       "m_target": 16.29,
@@ -512,7 +512,7 @@
         "range": 9.7
       },
       "m_rs_score": 6.59,
-      "m_rs_rank": 80,
+      "m_rs_rank": 79,
       "m_rs_63d": 10.07,
       "m_stop": 46.09,
       "m_target": 48.65,
