@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-23T12:23:18.257390",
+  "generated_at": "2026-12-23T21:29:19.853369",
   "strategy": "ma7_25",
-  "total": 51,
+  "total": 50,
   "metadata": {
     "min_score": 0,
     "exchanges": [
@@ -21,35 +21,27 @@
     },
     "total_scanned": 500,
     "market_context": {
-      "available": true,
-      "close": 1605.59,
-      "ma50": 1695.55,
-      "ma200": 1767.25,
-      "above_ma50": false,
-      "above_ma200": false,
-      "ma50_rising": false,
-      "change_20d_pct": -4.85,
-      "drawdown_from_high_pct": -16.72,
-      "regime": "risk_off",
-      "label": "Thị trường bất lợi — phần lớn tín hiệu breakout thất bại trong giai đoạn này",
-      "position_size_multiplier": 0.3,
+      "available": false,
+      "regime": "unknown",
+      "label": "Không lấy được VN-Index — không đánh giá được bối cảnh thị trường",
+      "position_size_multiplier": 1.0,
       "breadth": {
         "pct_above_ma50": 20.2,
         "sample_size": 500
       }
     },
     "session_date": "2026-12-23",
-    "written_at_ict": "2026-12-23 19:23:06+0700",
+    "written_at_ict": "2026-12-24 04:25:32+0700",
     "run_type": "eod",
     "session_complete": 0.852,
     "archive_written": true,
     "archive_forced": false,
-    "archive_gate": "gate_time: pass (phiên hôm nay, 19:23 ICT >= 15:15 — khối lượng đã chốt) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)",
+    "archive_gate": "gate_time: pass (phiên 2026-12-23 đã đóng dứt khoát (hôm nay 2026-12-24)) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)",
     "archive_gates": [
       {
         "name": "gate_time",
         "passed": true,
-        "detail": "phiên hôm nay, 19:23 ICT >= 15:15 — khối lượng đã chốt"
+        "detail": "phiên 2026-12-23 đã đóng dứt khoát (hôm nay 2026-12-24)"
       },
       {
         "name": "gate_coverage",
@@ -61,10 +53,10 @@
     "fetch_truncated": false,
     "fetch_stop_reason": null,
     "fetch_coverage": 1.0,
-    "fetch_elapsed_s": 998.4,
+    "fetch_elapsed_s": 651.0,
     "intraday": false,
-    "run_time_ict": "19:28",
-    "run_date_ict": "2026-12-23"
+    "run_time_ict": "04:33",
+    "run_date_ict": "2026-12-24"
   },
   "signals": [
     {
@@ -88,7 +80,7 @@
       "m_ma99": 26.14,
       "m_atr14": 0.58,
       "m_gap": -0.41,
-      "m_gap_p90": 1.47,
+      "m_gap_p90": -0.03,
       "m_gap_pct": -1.12,
       "m_vol_ratio": 0.52,
       "m_avg_value20_ty": 0.0,
@@ -98,7 +90,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "BNW",
@@ -121,7 +113,7 @@
       "m_ma99": 18.33,
       "m_atr14": 0.435,
       "m_gap": -0.19,
-      "m_gap_p90": 3.24,
+      "m_gap_p90": 2.37,
       "m_gap_pct": -0.48,
       "m_vol_ratio": 1.73,
       "m_avg_value20_ty": 0.0,
@@ -131,7 +123,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "BWS",
@@ -154,7 +146,7 @@
       "m_ma99": 30.15,
       "m_atr14": 0.32,
       "m_gap": -0.1,
-      "m_gap_p90": 0.79,
+      "m_gap_p90": 0.45,
       "m_gap_pct": -0.11,
       "m_vol_ratio": 3.05,
       "m_avg_value20_ty": 0.3,
@@ -164,7 +156,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "CTR",
@@ -197,7 +189,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,duoi_ma99"
     },
     {
       "ticker": "DHA",
@@ -220,7 +212,7 @@
       "m_ma99": 54.99,
       "m_atr14": 1.384,
       "m_gap": -0.42,
-      "m_gap_p90": 1.47,
+      "m_gap_p90": 1.44,
       "m_gap_pct": -0.96,
       "m_vol_ratio": 0.01,
       "m_avg_value20_ty": 2.1,
@@ -230,7 +222,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap"
     },
     {
       "ticker": "DNP",
@@ -253,7 +245,7 @@
       "m_ma99": 19.74,
       "m_atr14": 0.951,
       "m_gap": -0.0,
-      "m_gap_p90": 0.5,
+      "m_gap_p90": 0.31,
       "m_gap_pct": -0.02,
       "m_vol_ratio": 2.82,
       "m_avg_value20_ty": 0.0,
@@ -263,7 +255,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap"
     },
     {
       "ticker": "DRL",
@@ -286,7 +278,7 @@
       "m_ma99": 40.76,
       "m_atr14": 0.395,
       "m_gap": -0.23,
-      "m_gap_p90": 0.28,
+      "m_gap_p90": 0.29,
       "m_gap_pct": -0.22,
       "m_vol_ratio": 0.03,
       "m_avg_value20_ty": 0.1,
@@ -296,7 +288,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "FMC",
@@ -319,7 +311,7 @@
       "m_ma99": 33.94,
       "m_atr14": 0.705,
       "m_gap": -0.09,
-      "m_gap_p90": 1.58,
+      "m_gap_p90": 1.6,
       "m_gap_pct": -0.19,
       "m_vol_ratio": 1.32,
       "m_avg_value20_ty": 0.6,
@@ -329,7 +321,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "FOX",
@@ -352,7 +344,7 @@
       "m_ma99": 55.83,
       "m_atr14": 1.873,
       "m_gap": -0.11,
-      "m_gap_p90": 0.83,
+      "m_gap_p90": 0.86,
       "m_gap_pct": -0.44,
       "m_vol_ratio": 0.78,
       "m_avg_value20_ty": 2.7,
@@ -362,7 +354,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "FRT",
@@ -385,7 +377,7 @@
       "m_ma99": 144.59,
       "m_atr14": 5.497,
       "m_gap": -0.05,
-      "m_gap_p90": 1.55,
+      "m_gap_p90": 1.56,
       "m_gap_pct": -0.17,
       "m_vol_ratio": 0.48,
       "m_avg_value20_ty": 68.9,
@@ -395,7 +387,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50"
+      "m_filters_failed": "khong_ro_vnindex"
     },
     {
       "ticker": "GVR",
@@ -428,7 +420,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,duoi_ma99"
     },
     {
       "ticker": "HDG",
@@ -451,7 +443,7 @@
       "m_ma99": 15.89,
       "m_atr14": 0.666,
       "m_gap": -0.18,
-      "m_gap_p90": 0.84,
+      "m_gap_p90": 0.85,
       "m_gap_pct": -0.73,
       "m_vol_ratio": 0.75,
       "m_avg_value20_ty": 29.1,
@@ -461,7 +453,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,duoi_ma99"
     },
     {
       "ticker": "HJS",
@@ -484,7 +476,7 @@
       "m_ma99": 26.46,
       "m_atr14": 1.164,
       "m_gap": -0.44,
-      "m_gap_p90": 0.87,
+      "m_gap_p90": 0.73,
       "m_gap_pct": -1.97,
       "m_vol_ratio": 0.88,
       "m_avg_value20_ty": 0.0,
@@ -494,7 +486,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "IDC",
@@ -517,7 +509,7 @@
       "m_ma99": 34.02,
       "m_atr14": 1.109,
       "m_gap": -0.12,
-      "m_gap_p90": 1.26,
+      "m_gap_p90": 1.28,
       "m_gap_pct": -0.38,
       "m_vol_ratio": 0.46,
       "m_avg_value20_ty": 40.6,
@@ -527,7 +519,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,duoi_ma99"
     },
     {
       "ticker": "KBC",
@@ -550,7 +542,7 @@
       "m_ma99": 26.56,
       "m_atr14": 0.472,
       "m_gap": -0.36,
-      "m_gap_p90": 1.13,
+      "m_gap_p90": 1.14,
       "m_gap_pct": -0.65,
       "m_vol_ratio": 0.84,
       "m_avg_value20_ty": 28.9,
@@ -560,7 +552,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,duoi_ma99"
     },
     {
       "ticker": "OCH",
@@ -593,7 +585,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap"
     },
     {
       "ticker": "PDN",
@@ -616,7 +608,7 @@
       "m_ma99": 83.07,
       "m_atr14": 1.842,
       "m_gap": -0.68,
-      "m_gap_p90": 1.44,
+      "m_gap_p90": 1.41,
       "m_gap_pct": -1.66,
       "m_vol_ratio": 1.06,
       "m_avg_value20_ty": 0.3,
@@ -626,7 +618,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "PSD",
@@ -649,7 +641,7 @@
       "m_ma99": 12.76,
       "m_atr14": 0.456,
       "m_gap": -0.01,
-      "m_gap_p90": 1.37,
+      "m_gap_p90": 1.38,
       "m_gap_pct": -0.02,
       "m_vol_ratio": 0.6,
       "m_avg_value20_ty": 0.8,
@@ -659,7 +651,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "SAV",
@@ -682,7 +674,7 @@
       "m_ma99": 12.57,
       "m_atr14": 0.457,
       "m_gap": -0.14,
-      "m_gap_p90": 0.5,
+      "m_gap_p90": 0.55,
       "m_gap_pct": -0.53,
       "m_vol_ratio": 2.37,
       "m_avg_value20_ty": 0.0,
@@ -692,7 +684,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "SHP",
@@ -715,7 +707,7 @@
       "m_ma99": 31.24,
       "m_atr14": 0.295,
       "m_gap": -0.02,
-      "m_gap_p90": 0.65,
+      "m_gap_p90": 0.66,
       "m_gap_pct": -0.02,
       "m_vol_ratio": 0.27,
       "m_avg_value20_ty": 0.2,
@@ -725,7 +717,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "SMC",
@@ -748,7 +740,7 @@
       "m_ma99": 9.8,
       "m_atr14": 0.333,
       "m_gap": -0.31,
-      "m_gap_p90": 0.71,
+      "m_gap_p90": 0.72,
       "m_gap_pct": -1.12,
       "m_vol_ratio": 0.17,
       "m_avg_value20_ty": 0.5,
@@ -758,7 +750,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "SZC",
@@ -791,7 +783,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,duoi_ma99"
     },
     {
       "ticker": "TNI",
@@ -814,7 +806,7 @@
       "m_ma99": 4.77,
       "m_atr14": 0.174,
       "m_gap": -0.31,
-      "m_gap_p90": 1.65,
+      "m_gap_p90": 1.67,
       "m_gap_pct": -1.32,
       "m_vol_ratio": 0.51,
       "m_avg_value20_ty": 1.0,
@@ -824,7 +816,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "TVT",
@@ -847,7 +839,7 @@
       "m_ma99": 15.31,
       "m_atr14": 0.709,
       "m_gap": -0.12,
-      "m_gap_p90": 0.7,
+      "m_gap_p90": 0.37,
       "m_gap_pct": -0.57,
       "m_vol_ratio": 0.14,
       "m_avg_value20_ty": 0.1,
@@ -857,7 +849,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "VTP",
@@ -880,7 +872,7 @@
       "m_ma99": 47.72,
       "m_atr14": 1.462,
       "m_gap": -0.18,
-      "m_gap_p90": 1.13,
+      "m_gap_p90": 1.14,
       "m_gap_pct": -0.64,
       "m_vol_ratio": 0.63,
       "m_avg_value20_ty": 21.0,
@@ -890,7 +882,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,duoi_ma99"
     },
     {
       "ticker": "ASP",
@@ -928,48 +920,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
-    },
-    {
-      "ticker": "BTD",
-      "exchange": "UPCOM",
-      "date": "2026-12-23T00:00:00",
-      "close": 17.0,
-      "volume": 4000,
-      "signal": "GIAM",
-      "signal_label": "Giam ty trong",
-      "signal_age": 0,
-      "actionable": true,
-      "blocked_by": "",
-      "c_cat_xuong": false,
-      "c_giam_ty_trong": true,
-      "c_chot_loi": false,
-      "c_mua_1": false,
-      "c_m2_tren_ma25_5p": false,
-      "c_m2_gap_thap": true,
-      "c_m2_ma7_quay_len": false,
-      "c_m2_khong_dong_duoi_ma25": false,
-      "c_m2_kl_can": true,
-      "c_mua_2": false,
-      "c_m1_giu_tren_ma25": false,
-      "c_m1_ma25_khong_giam": true,
-      "c_m1_kl_phien_cat": false,
-      "m_ma7": 18.63,
-      "m_ma25": 17.6,
-      "m_ma99": 18.08,
-      "m_atr14": 1.139,
-      "m_gap": 0.9,
-      "m_gap_p90": 1.76,
-      "m_gap_pct": 5.84,
-      "m_vol_ratio": 18.18,
-      "m_avg_value20_ty": 0.0,
-      "m_rsi14": 47.2,
-      "m_change_1d_pct": -15.0,
-      "m_limit_status": "floor",
-      "m_tradable_warning": "Đang ở giá SÀN và khoá cứng cả phiên — nhiều khả năng không thoát được hàng",
-      "m_suspicious_data": false,
-      "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "CSC",
@@ -997,7 +948,7 @@
       "m_ma99": 8.88,
       "m_atr14": 0.323,
       "m_gap": 0.48,
-      "m_gap_p90": 0.11,
+      "m_gap_p90": 0.1,
       "m_gap_pct": 1.96,
       "m_vol_ratio": 2.05,
       "m_avg_value20_ty": 0.1,
@@ -1007,7 +958,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "DDV",
@@ -1038,7 +989,7 @@
       "m_ma99": 16.35,
       "m_atr14": 0.534,
       "m_gap": 0.16,
-      "m_gap_p90": 0.93,
+      "m_gap_p90": 0.94,
       "m_gap_pct": 0.59,
       "m_vol_ratio": 0.99,
       "m_avg_value20_ty": 5.4,
@@ -1048,7 +999,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "DXP",
@@ -1086,7 +1037,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "GIL",
@@ -1117,7 +1068,7 @@
       "m_ma99": 8.29,
       "m_atr14": 0.271,
       "m_gap": 0.3,
-      "m_gap_p90": 1.07,
+      "m_gap_p90": 1.09,
       "m_gap_pct": 0.96,
       "m_vol_ratio": 1.42,
       "m_avg_value20_ty": 0.5,
@@ -1127,7 +1078,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap"
     },
     {
       "ticker": "HAS",
@@ -1155,7 +1106,7 @@
       "m_ma99": 8.77,
       "m_atr14": 0.618,
       "m_gap": 0.42,
-      "m_gap_p90": 1.08,
+      "m_gap_p90": 1.25,
       "m_gap_pct": 3.17,
       "m_vol_ratio": 0.69,
       "m_avg_value20_ty": 0.0,
@@ -1165,7 +1116,7 @@
       "m_tradable_warning": "Đang ở giá TRẦN — nhiều khả năng không mua được ở mức giá này",
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "HT1",
@@ -1193,7 +1144,7 @@
       "m_ma99": 12.53,
       "m_atr14": 0.384,
       "m_gap": 0.04,
-      "m_gap_p90": 1.05,
+      "m_gap_p90": 1.07,
       "m_gap_pct": 0.13,
       "m_vol_ratio": 0.51,
       "m_avg_value20_ty": 2.9,
@@ -1203,7 +1154,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "ORS",
@@ -1231,7 +1182,7 @@
       "m_ma99": 13.8,
       "m_atr14": 0.505,
       "m_gap": 0.06,
-      "m_gap_p90": 0.83,
+      "m_gap_p90": 0.84,
       "m_gap_pct": 0.23,
       "m_vol_ratio": 0.32,
       "m_avg_value20_ty": 35.2,
@@ -1241,7 +1192,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,duoi_ma99"
     },
     {
       "ticker": "PAC",
@@ -1272,7 +1223,7 @@
       "m_ma99": 14.48,
       "m_atr14": 0.482,
       "m_gap": 0.24,
-      "m_gap_p90": 0.8,
+      "m_gap_p90": 0.81,
       "m_gap_pct": 0.87,
       "m_vol_ratio": 0.96,
       "m_avg_value20_ty": 2.4,
@@ -1282,7 +1233,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "PSI",
@@ -1310,7 +1261,7 @@
       "m_ma99": 8.07,
       "m_atr14": 0.267,
       "m_gap": 0.26,
-      "m_gap_p90": 1.07,
+      "m_gap_p90": 1.08,
       "m_gap_pct": 0.93,
       "m_vol_ratio": 3.06,
       "m_avg_value20_ty": 0.7,
@@ -1320,7 +1271,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "PVI",
@@ -1351,7 +1302,7 @@
       "m_ma99": 63.13,
       "m_atr14": 1.211,
       "m_gap": 0.05,
-      "m_gap_p90": 0.67,
+      "m_gap_p90": 0.68,
       "m_gap_pct": 0.1,
       "m_vol_ratio": 0.38,
       "m_avg_value20_ty": 0.8,
@@ -1361,7 +1312,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "SIP",
@@ -1392,7 +1343,7 @@
       "m_ma99": 46.67,
       "m_atr14": 0.68,
       "m_gap": 0.12,
-      "m_gap_p90": 1.32,
+      "m_gap_p90": 1.35,
       "m_gap_pct": 0.19,
       "m_vol_ratio": 0.74,
       "m_avg_value20_ty": 3.4,
@@ -1402,7 +1353,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "TCL",
@@ -1430,7 +1381,7 @@
       "m_ma99": 28.93,
       "m_atr14": 0.277,
       "m_gap": 0.06,
-      "m_gap_p90": 0.56,
+      "m_gap_p90": 0.57,
       "m_gap_pct": 0.06,
       "m_vol_ratio": 1.8,
       "m_avg_value20_ty": 0.3,
@@ -1440,7 +1391,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "TDH",
@@ -1478,7 +1429,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "TIG",
@@ -1509,7 +1460,7 @@
       "m_ma99": 4.64,
       "m_atr14": 0.222,
       "m_gap": 0.07,
-      "m_gap_p90": 0.54,
+      "m_gap_p90": 0.5,
       "m_gap_pct": 0.66,
       "m_vol_ratio": 0.18,
       "m_avg_value20_ty": 6.0,
@@ -1519,7 +1470,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "CMG",
@@ -1547,7 +1498,7 @@
       "m_ma99": 20.67,
       "m_atr14": 1.123,
       "m_gap": 2.55,
-      "m_gap_p90": 0.78,
+      "m_gap_p90": 0.79,
       "m_gap_pct": 15.91,
       "m_vol_ratio": 1.4,
       "m_avg_value20_ty": 27.5,
@@ -1557,7 +1508,7 @@
       "m_tradable_warning": "Sát giá trần — thanh khoản bên bán mỏng, khó khớp đủ khối lượng",
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50"
+      "m_filters_failed": "khong_ro_vnindex"
     },
     {
       "ticker": "CMS",
@@ -1585,7 +1536,7 @@
       "m_ma99": 5.35,
       "m_atr14": 0.35,
       "m_gap": 0.37,
-      "m_gap_p90": 0.26,
+      "m_gap_p90": 0.28,
       "m_gap_pct": 2.57,
       "m_vol_ratio": 0.44,
       "m_avg_value20_ty": 0.1,
@@ -1595,7 +1546,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "DAH",
@@ -1623,7 +1574,7 @@
       "m_ma99": 2.47,
       "m_atr14": 0.207,
       "m_gap": 3.19,
-      "m_gap_p90": 1.52,
+      "m_gap_p90": 1.53,
       "m_gap_pct": 23.51,
       "m_vol_ratio": 1.01,
       "m_avg_value20_ty": 1.7,
@@ -1633,7 +1584,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap"
     },
     {
       "ticker": "DGC",
@@ -1671,7 +1622,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,duoi_ma99"
     },
     {
       "ticker": "ITD",
@@ -1699,7 +1650,7 @@
       "m_ma99": 10.98,
       "m_atr14": 0.471,
       "m_gap": 0.87,
-      "m_gap_p90": 0.89,
+      "m_gap_p90": 0.79,
       "m_gap_pct": 3.9,
       "m_vol_ratio": 0.45,
       "m_avg_value20_ty": 0.2,
@@ -1709,7 +1660,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "L14",
@@ -1737,7 +1688,7 @@
       "m_ma99": 18.11,
       "m_atr14": 1.405,
       "m_gap": 0.87,
-      "m_gap_p90": 0.57,
+      "m_gap_p90": 0.58,
       "m_gap_pct": 7.98,
       "m_vol_ratio": 0.99,
       "m_avg_value20_ty": 4.1,
@@ -1747,7 +1698,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "MFS",
@@ -1775,7 +1726,7 @@
       "m_ma99": 27.32,
       "m_atr14": 0.821,
       "m_gap": 0.43,
-      "m_gap_p90": 0.46,
+      "m_gap_p90": 0.47,
       "m_gap_pct": 1.49,
       "m_vol_ratio": 1.27,
       "m_avg_value20_ty": 0.1,
@@ -1785,7 +1736,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap,duoi_ma99"
     },
     {
       "ticker": "NAG",
@@ -1813,7 +1764,7 @@
       "m_ma99": 6.76,
       "m_atr14": 0.278,
       "m_gap": 1.25,
-      "m_gap_p90": 1.17,
+      "m_gap_p90": 1.18,
       "m_gap_pct": 4.96,
       "m_vol_ratio": 2.22,
       "m_avg_value20_ty": 1.0,
@@ -1823,7 +1774,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap"
     },
     {
       "ticker": "NTP",
@@ -1861,7 +1812,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,thanh_khoan_thap"
+      "m_filters_failed": "khong_ro_vnindex,thanh_khoan_thap"
     },
     {
       "ticker": "PC1",
@@ -1899,7 +1850,7 @@
       "m_tradable_warning": null,
       "m_suspicious_data": false,
       "m_cat_lo_goi_y": null,
-      "m_filters_failed": "vnindex_duoi_ma50,duoi_ma99"
+      "m_filters_failed": "khong_ro_vnindex,duoi_ma99"
     }
   ]
 }
