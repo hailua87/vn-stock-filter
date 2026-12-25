@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T21:25:01",
+  "generated_at": "2026-12-25T12:21:54",
   "sources": {
     "daily_scan": {
       "label": "Scan hằng ngày",
-      "session_date": "2026-12-24",
+      "session_date": "2026-12-25",
       "run_type": "eod",
       "run_date_ict": "2026-12-25",
-      "run_time_ict": "04:21",
+      "run_time_ict": "19:17",
       "universe": 500,
       "universe_after_base": 106,
       "dropped_low_liquidity": 394,
@@ -18,17 +18,17 @@
         "failed": 0,
         "stop_reason": null
       },
-      "stale_ratio": 0.374,
-      "session_completeness": 1.388,
+      "stale_ratio": 0.33,
+      "session_completeness": 1.203,
       "archive_written": true,
-      "archive_reason": "gate_time: pass (phiên 2026-12-24 đã đóng dứt khoát (hôm nay 2026-12-25)) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)"
+      "archive_reason": "gate_time: pass (phiên hôm nay, 19:17 ICT >= 15:15 — khối lượng đã chốt) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)"
     },
     "valuation": {
       "label": "Định giá",
       "available": true,
       "as_of": "2026-12-20",
       "generated_at": "2026-12-20T04:48:20.113693",
-      "age_days": 4,
+      "age_days": 5,
       "count": 88,
       "fetch_coverage": 1.0,
       "partial_reason": null,
@@ -43,7 +43,7 @@
       "available": true,
       "as_of": "2026-12-20",
       "generated_at": "2026-12-20T04:49:28",
-      "age_days": 4,
+      "age_days": 5,
       "count": 200,
       "fetch_coverage": 1.0,
       "partial_reason": null,
@@ -58,7 +58,7 @@
     {
       "code": "stale_high",
       "severity": "warn",
-      "message": "37% số mã có dữ liệu chưa cập nhật tới phiên mới nhất (nguồn chậm). Tín hiệu của những mã đó tính trên giá cũ."
+      "message": "33% số mã có dữ liệu chưa cập nhật tới phiên mới nhất (nguồn chậm). Tín hiệu của những mã đó tính trên giá cũ."
     }
   ]
 }
