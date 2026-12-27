@@ -1,5 +1,259 @@
 {
-  "error": "insufficient_data",
-  "message": "Không có snapshot nào đủ tuổi (>=90 ngày) để so sánh với giá hiện tại. Đợi thêm hoặc giảm --horizon.",
-  "snapshots_loaded": 18
+  "config": {
+    "horizon_days": 90,
+    "min_confidence": 40.0,
+    "total_comparisons": 96
+  },
+  "overall": {
+    "direction_accuracy_pct": 58.3,
+    "verdict_hit_rate_pct": 12.5,
+    "mean_absolute_error_pct": 38.4,
+    "median_error_pct": 40.0
+  },
+  "by_verdict": {
+    "STRONG BUY": {
+      "count": 14,
+      "hit_rate_pct": 0.0,
+      "mean_actual_return_pct": -13.93,
+      "median_actual_return_pct": -16.96,
+      "mean_predicted_upside_pct": 75.91
+    },
+    "HOLD": {
+      "count": 61,
+      "hit_rate_pct": 18.0,
+      "mean_actual_return_pct": -11.66,
+      "median_actual_return_pct": -15.12,
+      "mean_predicted_upside_pct": -2.83
+    },
+    "STRONG SELL": {
+      "count": 11,
+      "hit_rate_pct": 9.1,
+      "mean_actual_return_pct": -0.38,
+      "median_actual_return_pct": -2.52,
+      "mean_predicted_upside_pct": -45.59
+    },
+    "BUY": {
+      "count": 5,
+      "hit_rate_pct": 0.0,
+      "mean_actual_return_pct": -17.06,
+      "median_actual_return_pct": -17.49,
+      "mean_predicted_upside_pct": 33.08
+    },
+    "SELL": {
+      "count": 5,
+      "hit_rate_pct": 0.0,
+      "mean_actual_return_pct": -3.38,
+      "median_actual_return_pct": -3.76,
+      "mean_predicted_upside_pct": -27.28
+    }
+  },
+  "by_industry": {
+    "Logistics_Transport": {
+      "count": 13,
+      "direction_accuracy_pct": 25.0,
+      "mean_error_pct": 39.3,
+      "median_error_pct": 39.4,
+      "verdict_hit_rate_pct": 30.8
+    },
+    "Chemicals": {
+      "count": 8,
+      "direction_accuracy_pct": 25.0,
+      "mean_error_pct": 31.2,
+      "median_error_pct": 32.3,
+      "verdict_hit_rate_pct": 25.0
+    },
+    "Banking": {
+      "count": 12,
+      "direction_accuracy_pct": 50.0,
+      "mean_error_pct": 30.6,
+      "median_error_pct": 24.0,
+      "verdict_hit_rate_pct": 0.0
+    },
+    "Securities": {
+      "count": 24,
+      "direction_accuracy_pct": 83.3,
+      "mean_error_pct": 32.8,
+      "median_error_pct": 29.2,
+      "verdict_hit_rate_pct": 8.3
+    },
+    "Consumer_Staples": {
+      "count": 4,
+      "direction_accuracy_pct": 0.0,
+      "mean_error_pct": 51.0,
+      "median_error_pct": 50.8,
+      "verdict_hit_rate_pct": 0.0
+    },
+    "Construction": {
+      "count": 11,
+      "direction_accuracy_pct": 80.0,
+      "mean_error_pct": 21.2,
+      "median_error_pct": 10.1,
+      "verdict_hit_rate_pct": 36.4
+    },
+    "Oil_Gas": {
+      "count": 4,
+      "direction_accuracy_pct": 100.0,
+      "mean_error_pct": 3.4,
+      "median_error_pct": 3.3,
+      "verdict_hit_rate_pct": 0.0
+    },
+    "Real_Estate": {
+      "count": 6,
+      "direction_accuracy_pct": 50.0,
+      "mean_error_pct": 69.3,
+      "median_error_pct": 76.6,
+      "verdict_hit_rate_pct": 0.0
+    },
+    "Consumer_Discretionary": {
+      "count": 6,
+      "direction_accuracy_pct": 66.7,
+      "mean_error_pct": 78.9,
+      "median_error_pct": 87.4,
+      "verdict_hit_rate_pct": 0.0
+    }
+  },
+  "top_accurate": [
+    {
+      "ticker": "HVN",
+      "industry": "Logistics_Transport",
+      "snapshot_date": "2026-09-22",
+      "target_date": "2026-12-21",
+      "snapshot_price": 20900.0,
+      "predicted_fair_value": 21677.0,
+      "actual_price": 21750.0,
+      "predicted_upside_pct": 3.7,
+      "actual_return_pct": 4.0669856459330145,
+      "prediction_error_pct": 0.33676246713106056,
+      "verdict": "HOLD",
+      "confidence": 71.0
+    },
+    {
+      "ticker": "TVS",
+      "industry": "Securities",
+      "snapshot_date": "2026-09-23",
+      "target_date": "2026-12-22",
+      "snapshot_price": 15600.0,
+      "predicted_fair_value": 11080.0,
+      "actual_price": 11150.0,
+      "predicted_upside_pct": -29.0,
+      "actual_return_pct": -28.525641025641026,
+      "prediction_error_pct": 0.631768953068592,
+      "verdict": "HOLD",
+      "confidence": 57.0
+    },
+    {
+      "ticker": "ABB",
+      "industry": "Banking",
+      "snapshot_date": "2026-09-23",
+      "target_date": "2026-12-22",
+      "snapshot_price": 17700.0,
+      "predicted_fair_value": 15110.0,
+      "actual_price": 15000.0,
+      "predicted_upside_pct": -14.6,
+      "actual_return_pct": -15.254237288135593,
+      "prediction_error_pct": 0.727994705493051,
+      "verdict": "HOLD",
+      "confidence": 48.0
+    },
+    {
+      "ticker": "HVN",
+      "industry": "Logistics_Transport",
+      "snapshot_date": "2026-09-23",
+      "target_date": "2026-12-22",
+      "snapshot_price": 20850.0,
+      "predicted_fair_value": 21103.0,
+      "actual_price": 21350.0,
+      "predicted_upside_pct": 1.2,
+      "actual_return_pct": 2.3980815347721824,
+      "prediction_error_pct": 1.1704496990949154,
+      "verdict": "HOLD",
+      "confidence": 71.0
+    },
+    {
+      "ticker": "DPG",
+      "industry": "Construction",
+      "snapshot_date": "2026-09-23",
+      "target_date": "2026-12-22",
+      "snapshot_price": 27900.0,
+      "predicted_fair_value": 27153.0,
+      "actual_price": 27550.0,
+      "predicted_upside_pct": -2.7,
+      "actual_return_pct": -1.2544802867383513,
+      "prediction_error_pct": 1.462085220785917,
+      "verdict": "HOLD",
+      "confidence": 56.0
+    }
+  ],
+  "top_inaccurate": [
+    {
+      "ticker": "HUT",
+      "industry": "Consumer_Discretionary",
+      "snapshot_date": "2026-09-22",
+      "target_date": "2026-12-21",
+      "snapshot_price": 12800.0,
+      "predicted_fair_value": 6550.0,
+      "actual_price": 12200.0,
+      "predicted_upside_pct": -48.8,
+      "actual_return_pct": -4.6875,
+      "prediction_error_pct": 86.25954198473282,
+      "verdict": "STRONG SELL",
+      "confidence": 45.0
+    },
+    {
+      "ticker": "PET",
+      "industry": "Consumer_Discretionary",
+      "snapshot_date": "2026-09-23",
+      "target_date": "2026-12-22",
+      "snapshot_price": 44400.0,
+      "predicted_fair_value": 27053.0,
+      "actual_price": 51000.0,
+      "predicted_upside_pct": -39.1,
+      "actual_return_pct": 14.864864864864865,
+      "prediction_error_pct": 88.51883340110153,
+      "verdict": "STRONG SELL",
+      "confidence": 59.0
+    },
+    {
+      "ticker": "HUT",
+      "industry": "Consumer_Discretionary",
+      "snapshot_date": "2026-09-21",
+      "target_date": "2026-12-20",
+      "snapshot_price": 12800.0,
+      "predicted_fair_value": 6468.0,
+      "actual_price": 12200.0,
+      "predicted_upside_pct": -49.5,
+      "actual_return_pct": -4.6875,
+      "prediction_error_pct": 88.62090290661719,
+      "verdict": "STRONG SELL",
+      "confidence": 45.0
+    },
+    {
+      "ticker": "CQN",
+      "industry": "Logistics_Transport",
+      "snapshot_date": "2026-09-24",
+      "target_date": "2026-12-23",
+      "snapshot_price": 29700.0,
+      "predicted_fair_value": 14998.0,
+      "actual_price": 29700.0,
+      "predicted_upside_pct": -49.5,
+      "actual_return_pct": 0.0,
+      "prediction_error_pct": 98.0264035204694,
+      "verdict": "STRONG SELL",
+      "confidence": 68.0
+    },
+    {
+      "ticker": "PET",
+      "industry": "Consumer_Discretionary",
+      "snapshot_date": "2026-09-24",
+      "target_date": "2026-12-23",
+      "snapshot_price": 45000.0,
+      "predicted_fair_value": 25146.0,
+      "actual_price": 52200.0,
+      "predicted_upside_pct": -44.1,
+      "actual_return_pct": 16.0,
+      "prediction_error_pct": 107.58768790264854,
+      "verdict": "STRONG SELL",
+      "confidence": 59.0
+    }
+  ]
 }
