@@ -1,34 +1,34 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T00:43:49",
+  "generated_at": "2026-12-29T13:47:08",
   "sources": {
     "daily_scan": {
       "label": "Scan hằng ngày",
-      "session_date": "2026-12-28",
-      "run_type": "intraday",
+      "session_date": "2026-12-29",
+      "run_type": "eod",
       "run_date_ict": "2026-12-29",
-      "run_time_ict": "07:39",
-      "universe": 499,
-      "universe_after_base": 107,
-      "dropped_low_liquidity": 392,
+      "run_time_ict": "20:41",
+      "universe": 500,
+      "universe_after_base": 106,
+      "dropped_low_liquidity": 394,
       "fetch": {
-        "coverage": 0.998,
-        "succeeded": 499,
+        "coverage": 1.0,
+        "succeeded": 500,
         "skipped": 0,
-        "failed": 1,
+        "failed": 0,
         "stop_reason": null
       },
-      "stale_ratio": 0.178,
-      "session_completeness": 1.235,
+      "stale_ratio": 0.17,
+      "session_completeness": 1.131,
       "archive_written": true,
-      "archive_reason": "gate_time: pass (phiên 2026-12-28 đã đóng dứt khoát (hôm nay 2026-12-29)) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)"
+      "archive_reason": "gate_time: pass (phiên hôm nay, 20:41 ICT >= 15:15 — khối lượng đã chốt) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)"
     },
     "valuation": {
       "label": "Định giá",
       "available": true,
       "as_of": "2026-12-27",
       "generated_at": "2026-12-27T05:49:22.398095",
-      "age_days": 1,
+      "age_days": 2,
       "count": 87,
       "fetch_coverage": 1.0,
       "partial_reason": null,
@@ -43,7 +43,7 @@
       "available": true,
       "as_of": "2026-12-27",
       "generated_at": "2026-12-27T06:03:21",
-      "age_days": 1,
+      "age_days": 2,
       "count": 200,
       "fetch_coverage": 1.0,
       "partial_reason": null,
@@ -54,11 +54,5 @@
       }
     }
   },
-  "issues": [
-    {
-      "code": "fetch_failed",
-      "severity": "warn",
-      "message": "1 mã không lấy được dữ liệu, đã bỏ qua trong phiên này."
-    }
-  ]
+  "issues": []
 }
