@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T12:45:42",
+  "generated_at": "2026-12-30T22:01:48",
   "sources": {
     "daily_scan": {
       "label": "Scan hằng ngày",
       "session_date": "2026-12-30",
       "run_type": "eod",
-      "run_date_ict": "2026-12-30",
-      "run_time_ict": "19:44",
+      "run_date_ict": "2026-12-31",
+      "run_time_ict": "05:00",
       "universe": 70,
       "universe_after_base": 54,
       "dropped_low_liquidity": 16,
@@ -21,7 +21,7 @@
       "stale_ratio": 0.014,
       "session_completeness": 0.705,
       "archive_written": true,
-      "archive_reason": "gate_time: pass (phiên hôm nay, 19:44 ICT >= 15:15 — khối lượng đã chốt) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)"
+      "archive_reason": "gate_time: pass (phiên 2026-12-30 đã đóng dứt khoát (hôm nay 2026-12-31)) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)"
     },
     "valuation": {
       "label": "Định giá",
@@ -54,11 +54,5 @@
       }
     }
   },
-  "issues": [
-    {
-      "code": "universe_shrank",
-      "severity": "error",
-      "message": "Danh sách mã giảm 86% so với lần chạy trước (498 → 70). Nguồn danh sách có thể đang lỗi."
-    }
-  ]
+  "issues": []
 }
