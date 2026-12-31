@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-30T22:00:58.223135",
+  "generated_at": "2026-12-31T13:01:12.886396",
   "strategy": "ichimoku",
-  "total": 4,
+  "total": 3,
   "metadata": {
     "min_score": 3,
     "exchanges": [
@@ -22,14 +22,14 @@
     "total_scanned": 70,
     "market_context": {
       "available": true,
-      "close": 1574.46,
-      "ma50": 1682.68,
-      "ma200": 1763.97,
+      "close": 1579.95,
+      "ma50": 1679.5,
+      "ma200": 1763.32,
       "above_ma50": false,
       "above_ma200": false,
       "ma50_rising": false,
-      "change_20d_pct": -5.71,
-      "drawdown_from_high_pct": -18.33,
+      "change_20d_pct": -4.23,
+      "drawdown_from_high_pct": -18.05,
       "regime": "risk_off",
       "label": "Thị trường bất lợi — phần lớn tín hiệu breakout thất bại trong giai đoạn này",
       "position_size_multiplier": 0.3,
@@ -38,18 +38,18 @@
         "sample_size": 70
       }
     },
-    "session_date": "2026-12-30",
-    "written_at_ict": "2026-12-31 05:00:57+0700",
+    "session_date": "2026-12-31",
+    "written_at_ict": "2026-12-31 20:01:02+0700",
     "run_type": "eod",
-    "session_complete": 0.705,
+    "session_complete": 0.877,
     "archive_written": true,
     "archive_forced": false,
-    "archive_gate": "gate_time: pass (phiên 2026-12-30 đã đóng dứt khoát (hôm nay 2026-12-31)) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)",
+    "archive_gate": "gate_time: pass (phiên hôm nay, 20:01 ICT >= 15:15 — khối lượng đã chốt) | gate_coverage: pass (100% >= 80%, vòng fetch chạy trọn)",
     "archive_gates": [
       {
         "name": "gate_time",
         "passed": true,
-        "detail": "phiên 2026-12-30 đã đóng dứt khoát (hôm nay 2026-12-31)"
+        "detail": "phiên hôm nay, 20:01 ICT >= 15:15 — khối lượng đã chốt"
       },
       {
         "name": "gate_coverage",
@@ -61,47 +61,47 @@
     "fetch_truncated": false,
     "fetch_stop_reason": null,
     "fetch_coverage": 1.0,
-    "fetch_elapsed_s": 1.8,
+    "fetch_elapsed_s": 138.3,
     "intraday": false,
-    "run_time_ict": "05:01",
+    "run_time_ict": "20:02",
     "run_date_ict": "2026-12-31"
   },
   "signals": [
     {
       "ticker": "VIC",
       "exchange": "HOSE",
-      "date": "2026-12-30T00:00:00",
-      "close": 245.0,
-      "volume": 1843800,
-      "total_score": 4.0,
+      "date": "2026-12-31T00:00:00",
+      "close": 246.8,
+      "volume": 1872900,
+      "total_score": 5.0,
       "max_score": 5.0,
       "rating": "A+",
       "ich_tk_bullish": 1,
       "ich_recent_tk_cross": 0,
       "ich_price_above_cloud": 1,
       "ich_cloud_bullish": 1,
-      "ich_chikou_free": 0,
+      "ich_chikou_free": 1,
       "ich_future_cloud_bullish": 1,
-      "m_change_1d_pct": 0.41,
+      "m_change_1d_pct": 0.73,
       "m_limit_status": "normal",
       "m_limit_locked": false,
       "m_tradable_warning": null,
-      "m_tenkan": 241.0,
+      "m_tenkan": 241.65,
       "m_kijun": 239.4,
       "m_senkou_a": 235.95,
       "m_senkou_b": 228.4,
       "m_cloud_top": 235.95,
       "m_cloud_bottom": 228.4,
-      "m_cloud_distance_pct": 3.84,
-      "m_future_cloud_gap_pct": 4.53,
+      "m_cloud_distance_pct": 4.6,
+      "m_future_cloud_gap_pct": 4.67,
       "m_tk_cross_days_ago": null,
       "m_tk_cross_reverted": false,
       "m_is_turnaround": false,
       "m_turnaround_reasons": [],
-      "m_change_5d_pct": 2.0,
-      "m_vol_ratio": 1.09,
-      "m_rsi14": 56.1,
-      "m_atr_pct": 2.45,
+      "m_change_5d_pct": 4.58,
+      "m_vol_ratio": 1.18,
+      "m_rsi14": 58.4,
+      "m_atr_pct": 2.33,
       "m_suspicious_data": false,
       "m_upcoming_event": null,
       "m_supports": [
@@ -111,7 +111,7 @@
           "ratio": 0.236,
           "is_golden": false,
           "type": "fibo",
-          "distance_pct": 1.03
+          "distance_pct": 1.75
         },
         {
           "price": 235.46,
@@ -119,7 +119,7 @@
           "ratio": 0.382,
           "is_golden": false,
           "type": "fibo",
-          "distance_pct": 3.89
+          "distance_pct": 4.59
         },
         {
           "price": 229.8,
@@ -127,7 +127,7 @@
           "ratio": 0.5,
           "is_golden": false,
           "type": "fibo",
-          "distance_pct": 6.2
+          "distance_pct": 6.89
         }
       ],
       "m_resistances": [
@@ -137,30 +137,29 @@
           "ratio": 0.0,
           "is_golden": false,
           "type": "fibo",
-          "distance_pct": 3.59
+          "distance_pct": 2.84
         }
       ],
       "m_fibo_swing": {
         "high": 253.8,
         "high_date": "2026-12-14",
-        "high_idx": 47,
+        "high_idx": 46,
         "low": 205.8,
         "low_date": "2026-10-20",
-        "low_idx": 9,
+        "low_idx": 8,
         "direction": "up",
         "range": 48.0
       },
-      "m_rs_score": 18.38,
+      "m_rs_score": 17.27,
       "m_rs_rank": 99,
-      "m_rs_63d": 21.36,
+      "m_rs_63d": 19.26,
       "m_stop": 235.46,
       "m_target": 253.8,
-      "m_rr": 0.92,
+      "m_rr": 0.62,
       "m_levels_note": null,
       "m_suppress_signal": false,
-      "m_avg_value20": 407725903500.0,
+      "m_avg_value20": 385979789500.0,
       "m_spark20": [
-        236.0,
         236.0,
         237.5,
         238.5,
@@ -179,15 +178,16 @@
         236.8,
         244.0,
         244.0,
-        245.0
+        245.0,
+        246.8
       ]
     },
     {
       "ticker": "VNM",
       "exchange": "HOSE",
-      "date": "2026-12-30T00:00:00",
-      "close": 55.0,
-      "volume": 4535500,
+      "date": "2026-12-31T00:00:00",
+      "close": 54.8,
+      "volume": 1452600,
       "total_score": 3.0,
       "max_score": 5.0,
       "rating": "A",
@@ -197,93 +197,100 @@
       "ich_cloud_bullish": 0,
       "ich_chikou_free": 1,
       "ich_future_cloud_bullish": 1,
-      "m_change_1d_pct": 0.18,
+      "m_change_1d_pct": -0.36,
       "m_limit_status": "normal",
       "m_limit_locked": false,
       "m_tradable_warning": null,
       "m_tenkan": 53.95,
       "m_kijun": 53.37,
-      "m_senkou_a": 52.51,
+      "m_senkou_a": 52.29,
       "m_senkou_b": 55.24,
       "m_cloud_top": 55.24,
-      "m_cloud_bottom": 52.51,
+      "m_cloud_bottom": 52.29,
       "m_cloud_distance_pct": 0,
       "m_future_cloud_gap_pct": 2.05,
       "m_tk_cross_days_ago": null,
       "m_tk_cross_reverted": false,
       "m_is_turnaround": false,
       "m_turnaround_reasons": [],
-      "m_change_5d_pct": 0.92,
-      "m_vol_ratio": 2.09,
-      "m_rsi14": 60.3,
-      "m_atr_pct": 2.11,
+      "m_change_5d_pct": 1.67,
+      "m_vol_ratio": 0.71,
+      "m_rsi14": 58.7,
+      "m_atr_pct": 2.06,
       "m_suspicious_data": false,
       "m_upcoming_event": null,
       "m_supports": [
         {
-          "price": 54.94,
-          "label": "61.8%",
-          "ratio": 0.618,
-          "is_golden": true,
-          "type": "fibo",
-          "distance_pct": 0.11
-        },
-        {
-          "price": 53.84,
+          "price": 53.74,
           "label": "50%",
           "ratio": 0.5,
           "is_golden": false,
           "type": "fibo",
-          "distance_pct": 2.11
+          "distance_pct": 1.93
         },
         {
-          "price": 52.75,
+          "price": 52.67,
           "label": "38.2%",
           "ratio": 0.382,
           "is_golden": false,
           "type": "fibo",
-          "distance_pct": 4.09
+          "distance_pct": 3.89
+        },
+        {
+          "price": 51.34,
+          "label": "23.6%",
+          "ratio": 0.236,
+          "is_golden": false,
+          "type": "fibo",
+          "distance_pct": 6.31
         }
       ],
       "m_resistances": [
         {
-          "price": 56.51,
+          "price": 54.82,
+          "label": "61.8%",
+          "ratio": 0.618,
+          "is_golden": true,
+          "type": "fibo",
+          "distance_pct": 0.04
+        },
+        {
+          "price": 56.35,
           "label": "78.6%",
           "ratio": 0.786,
           "is_golden": false,
           "type": "fibo",
-          "distance_pct": 2.75
+          "distance_pct": 2.83
         },
         {
-          "price": 58.5,
+          "price": 58.3,
           "label": "100%",
           "ratio": 1.0,
           "is_golden": false,
           "type": "fibo",
-          "distance_pct": 6.36
+          "distance_pct": 6.39
         }
       ],
       "m_fibo_swing": {
-        "high": 58.5,
-        "high_date": "2026-10-07",
+        "high": 58.3,
+        "high_date": "2026-10-08",
         "high_idx": 0,
         "low": 49.19,
         "low_date": "2026-11-20",
-        "low_idx": 32,
+        "low_idx": 31,
         "direction": "down",
-        "range": 9.31
+        "range": 9.11
       },
-      "m_rs_score": 9.51,
+      "m_rs_score": 8.85,
       "m_rs_rank": 93,
-      "m_rs_63d": 3.85,
-      "m_stop": 52.75,
-      "m_target": 56.51,
-      "m_rr": 0.67,
+      "m_rs_63d": 4.72,
+      "m_stop": 52.67,
+      "m_target": 54.82,
+      "m_rr": 0.01,
       "m_levels_note": null,
       "m_suppress_signal": false,
-      "m_avg_value20": 116199905914.0,
+      "m_avg_value20": 109523856860.0,
       "m_spark20": [
-        53.66,
         52.98,
         53.76,
         53.37,
@@ -302,15 +309,16 @@
         53.2,
         53.4,
         54.9,
-        55.0
+        55.0,
+        54.8
       ]
     },
     {
       "ticker": "IDC",
       "exchange": "HNX",
-      "date": "2026-12-30T00:00:00",
-      "close": 34.4,
-      "volume": 442300,
+      "date": "2026-12-31T00:00:00",
+      "close": 34.35,
+      "volume": 640400,
       "total_score": 3.0,
       "max_score": 5.0,
       "rating": "A",
@@ -320,26 +328,26 @@
       "ich_cloud_bullish": 1,
       "ich_chikou_free": 1,
       "ich_future_cloud_bullish": 1,
-      "m_change_1d_pct": 1.18,
+      "m_change_1d_pct": -0.15,
       "m_limit_status": "normal",
       "m_limit_locked": false,
       "m_tradable_warning": null,
-      "m_tenkan": 34.83,
+      "m_tenkan": 34.42,
       "m_kijun": 35.08,
       "m_senkou_a": 34.6,
       "m_senkou_b": 32.95,
       "m_cloud_top": 34.6,
       "m_cloud_bottom": 32.95,
       "m_cloud_distance_pct": 0,
-      "m_future_cloud_gap_pct": 1.3,
+      "m_future_cloud_gap_pct": 0.72,
       "m_tk_cross_days_ago": null,
       "m_tk_cross_reverted": false,
       "m_is_turnaround": false,
       "m_turnaround_reasons": [],
-      "m_change_5d_pct": 1.47,
-      "m_vol_ratio": 0.39,
-      "m_rsi14": 45.9,
-      "m_atr_pct": 3.13,
+      "m_change_5d_pct": 1.03,
+      "m_vol_ratio": 0.57,
+      "m_rsi14": 45.5,
+      "m_atr_pct": 3.03,
       "m_suspicious_data": false,
       "m_upcoming_event": null,
       "m_supports": [
@@ -349,7 +357,7 @@
           "ratio": 0.618,
           "is_golden": true,
           "type": "fibo",
-          "distance_pct": 1.48
+          "distance_pct": 1.34
         },
         {
           "price": 33.01,
@@ -357,7 +365,7 @@
           "ratio": 0.786,
           "is_golden": false,
           "type": "fibo",
-          "distance_pct": 4.04
+          "distance_pct": 3.9
         },
         {
           "price": 31.9,
@@ -365,7 +373,7 @@
           "ratio": 1.0,
           "is_golden": false,
           "type": "fibo",
-          "distance_pct": 7.27
+          "distance_pct": 7.13
         }
       ],
       "m_resistances": [
@@ -375,7 +383,7 @@
           "ratio": 0.5,
           "is_golden": false,
           "type": "fibo",
-          "distance_pct": 0.29
+          "distance_pct": 0.44
         },
         {
           "price": 35.11,
@@ -383,7 +391,7 @@
           "ratio": 0.382,
           "is_golden": false,
           "type": "fibo",
-          "distance_pct": 2.06
+          "distance_pct": 2.21
         },
         {
           "price": 35.87,
@@ -391,30 +399,29 @@
           "ratio": 0.236,
           "is_golden": false,
           "type": "fibo",
-          "distance_pct": 4.27
+          "distance_pct": 4.43
         }
       ],
       "m_fibo_swing": {
         "high": 37.1,
         "high_date": "2026-12-11",
-        "high_idx": 48,
+        "high_idx": 47,
         "low": 31.9,
         "low_date": "2026-11-03",
-        "low_idx": 21,
+        "low_idx": 20,
         "direction": "up",
         "range": 5.2
       },
-      "m_rs_score": 8.91,
+      "m_rs_score": 7.59,
       "m_rs_rank": 91,
-      "m_rs_63d": 12.68,
+      "m_rs_63d": 11.31,
       "m_stop": 33.01,
       "m_target": 34.5,
-      "m_rr": 0.07,
+      "m_rr": 0.11,
       "m_levels_note": null,
       "m_suppress_signal": false,
-      "m_avg_value20": 40649384000.0,
+      "m_avg_value20": 39537125000.0,
       "m_spark20": [
-        35.4,
         35.3,
         34.8,
         34.6,
@@ -433,130 +440,8 @@
         34.0,
         33.3,
         34.0,
-        34.4
-      ]
-    },
-    {
-      "ticker": "BVB",
-      "exchange": "UPCOM",
-      "date": "2026-12-30T00:00:00",
-      "close": 10.3,
-      "volume": 682100,
-      "total_score": 3.0,
-      "max_score": 5.0,
-      "rating": "A",
-      "ich_tk_bullish": 1,
-      "ich_recent_tk_cross": 0,
-      "ich_price_above_cloud": 0,
-      "ich_cloud_bullish": 0,
-      "ich_chikou_free": 1,
-      "ich_future_cloud_bullish": 1,
-      "m_change_1d_pct": -1.44,
-      "m_limit_status": "normal",
-      "m_limit_locked": false,
-      "m_tradable_warning": null,
-      "m_tenkan": 11.03,
-      "m_kijun": 10.88,
-      "m_senkou_a": 10.29,
-      "m_senkou_b": 10.85,
-      "m_cloud_top": 10.85,
-      "m_cloud_bottom": 10.29,
-      "m_cloud_distance_pct": 0,
-      "m_future_cloud_gap_pct": 0.69,
-      "m_tk_cross_days_ago": null,
-      "m_tk_cross_reverted": false,
-      "m_is_turnaround": false,
-      "m_turnaround_reasons": [],
-      "m_change_5d_pct": -3.74,
-      "m_vol_ratio": 0.45,
-      "m_rsi14": 44.7,
-      "m_atr_pct": 3.4,
-      "m_suspicious_data": false,
-      "m_upcoming_event": null,
-      "m_supports": [
-        {
-          "price": 10.29,
-          "label": "78.6%",
-          "ratio": 0.786,
-          "is_golden": false,
-          "type": "fibo",
-          "distance_pct": 0.1
-        },
-        {
-          "price": 9.85,
-          "label": "100%",
-          "ratio": 1.0,
-          "is_golden": false,
-          "type": "fibo",
-          "distance_pct": 4.37
-        }
-      ],
-      "m_resistances": [
-        {
-          "price": 10.63,
-          "label": "61.8%",
-          "ratio": 0.618,
-          "is_golden": true,
-          "type": "fibo",
-          "distance_pct": 3.2
-        },
-        {
-          "price": 10.88,
-          "label": "50%",
-          "ratio": 0.5,
-          "is_golden": false,
-          "type": "fibo",
-          "distance_pct": 5.63
-        },
-        {
-          "price": 11.12,
-          "label": "38.2%",
-          "ratio": 0.382,
-          "is_golden": false,
-          "type": "fibo",
-          "distance_pct": 7.96
-        }
-      ],
-      "m_fibo_swing": {
-        "high": 11.9,
-        "high_date": "2026-12-18",
-        "high_idx": 51,
-        "low": 9.85,
-        "low_date": "2026-11-26",
-        "low_idx": 35,
-        "direction": "up",
-        "range": 2.05
-      },
-      "m_rs_score": 2.63,
-      "m_rs_rank": 81,
-      "m_rs_63d": 8.09,
-      "m_stop": 9.85,
-      "m_target": 10.63,
-      "m_rr": 0.73,
-      "m_levels_note": null,
-      "m_suppress_signal": false,
-      "m_avg_value20": 16420564000.0,
-      "m_spark20": [
-        10.5,
-        10.6,
-        10.6,
-        10.5,
-        10.5,
-        10.55,
-        10.4,
-        10.25,
-        10.3,
-        10.5,
-        11.2,
-        11.25,
-        10.6,
-        10.8,
-        10.7,
-        10.5,
-        10.4,
-        10.35,
-        10.45,
-        10.3
+        34.4,
+        34.35
       ]
     }
   ]
